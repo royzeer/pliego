@@ -8,7 +8,7 @@ export const SITE = {
   tagline: "Herramientas PDF gratis y sin límite de usos, pensadas para tus trámites",
   description:
     "Une, comprime, divide y convierte PDF gratis y sin límite de usos. Cédula por ambas caras, comprimir a peso exacto y más. Tus archivos se procesan en tu dispositivo.",
-  updated: "25 de noviembre de 2026",
+  updated: "28 de noviembre de 2026",
 };
 
 // Imágenes propias de Pliego (carpeta public/imagenes). Sirven para Google Imágenes,
