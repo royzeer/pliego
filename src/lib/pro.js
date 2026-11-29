@@ -88,9 +88,9 @@ export async function refreshUser(force = false) {
     const d = await api("/api/cuenta/yo");
     checked = true;
     setUser(d.usuario);
-  } catch (e) {
-    // Si las cuentas no están activas (503) o no hay internet, se conserva lo que había
-    if (e.status && e.status < 500) setUser(null);
+  } catch {
+    // Si el servidor no responde bien (muchas solicitudes, sin internet, etc.) se conserva lo que había.
+    // Solo una respuesta correcta del servidor puede cerrar la sesión o quitar Pro.
   }
   return user;
 }

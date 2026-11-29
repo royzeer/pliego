@@ -95,7 +95,8 @@ async function handleApi(request, env) {
   const origin = request.headers.get("origin") || "";
   if (!ALLOWED.some((r) => r.test(origin))) return json({ error: "Origen no permitido." }, 403);
   const ip = request.headers.get("cf-connecting-ip") || "local";
-  if (tooMany(ip)) return json({ error: "Hiciste muchas solicitudes seguidas. Espera unos minutos e intenta de nuevo." }, 429);
+  // Revisar la sesión no gasta el límite: pasa en cada carga de página.
+  if (path !== "/api/cuenta/yo" && tooMany(ip)) return json({ error: "Hiciste muchas solicitudes seguidas. Espera unos minutos e intenta de nuevo." }, 429);
   if (AUTH.has(path) && tooManyAuth(ip)) return json({ error: "Demasiados intentos. Espera 10 minutos e intenta de nuevo." }, 429);
 
   let body;
