@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import Icon from "../components/Icon";
 import { TopBar } from "../components/Layout";
 import {
-  useUser, usePro, login, register, logout, forgotPassword, resetPassword, deleteAccount,
+  useUser, usePro, redeemCode, login, register, logout, forgotPassword, resetPassword, deleteAccount,
   checkPassword, startPayment, confirmPayment, PLAN_NAMES, formatDate,
 } from "../lib/pro";
 
@@ -111,6 +111,8 @@ function MyAccount({ user }) {
   const navigate = useNavigate();
   const [pago, setPago] = useState("");
   const [pagoMsg, setPagoMsg] = useState({ text: "" });
+  const [codigo, setCodigo] = useState("");
+  const [codigoMsg, setCodigoMsg] = useState({ text: "" });
   const [borrar, setBorrar] = useState("");
   const [borrarMsg, setBorrarMsg] = useState({ text: "" });
   const [busy, setBusy] = useState(false);
@@ -122,6 +124,17 @@ function MyAccount({ user }) {
       const d = await confirmPayment(pago);
       setPagoMsg(d.estado === "aprobado" ? { text: d.otraCuenta ? "Ese pago ya está aplicado a otra cuenta." : "Listo, tu pago está aplicado.", ok: !d.otraCuenta } : { text: d.mensaje, ok: true });
     } catch (err) { setPagoMsg({ text: err.message }); }
+    setBusy(false);
+  };
+
+  const canjear = async (e) => {
+    e.preventDefault();
+    setBusy(true); setCodigoMsg({ text: "" });
+    try {
+      const d = await redeemCode(codigo);
+      setCodigo("");
+      setCodigoMsg({ text: `Listo, se sumaron ${d.dias} días de Pro a tu cuenta.`, ok: true });
+    } catch (err) { setCodigoMsg({ text: err.message }); }
     setBusy(false);
   };
 
@@ -148,6 +161,18 @@ function MyAccount({ user }) {
           <Link to="/planes" className="btn" style={pro ? { background: "var(--invert-text)", color: "var(--invert-bg)" } : undefined}>{pro ? "Sumar más tiempo" : "Ver Pliego Pro"}</Link>
           <button className="btn" style={pro ? { background: "transparent", color: "inherit", borderColor: "currentColor" } : undefined} onClick={async () => { await logout(); navigate("/", { replace: true }); }}><Icon name="IconLogout" size={16} /> Cerrar sesión</button>
         </div>
+      </section>
+
+      <section className="card">
+        <form onSubmit={canjear} className="field" style={{ gap: 8 }}>
+          <label>¿Tienes un código de regalo de Pro? Escríbelo aquí</label>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <input className="input" style={{ flex: "1 1 220px", textTransform: "uppercase" }} value={codigo} onChange={(e) => setCodigo(e.target.value)} placeholder="Ej.: ABCD-EFGH-JKMN" autoCapitalize="characters" autoComplete="off" spellCheck={false} />
+            <button className="btn btn-primary" disabled={busy || !codigo.trim()}>Usar código</button>
+          </div>
+          <span className="small faint">Los días del código se suman a los que ya tengas.</span>
+        </form>
+        {codigoMsg.text && <div style={{ marginTop: 10 }}><Msg {...codigoMsg} /></div>}
       </section>
 
       <section className="card">

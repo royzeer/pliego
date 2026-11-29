@@ -159,7 +159,18 @@ export async function confirmPayment(pago) {
 }
 
 // ------------------------------------------------------------ textos
-export const PLAN_NAMES = { mensual: "Pro mensual", anual: "Pro anual" };
+export const PLAN_NAMES = { mensual: "Pro mensual", anual: "Pro anual", regalo: "Pro de regalo" };
+
+/** Canjea un código de regalo de Pro en la cuenta con sesión. */
+export async function redeemCode(codigo) {
+  const d = await api("/api/cuenta/canjear", { codigo });
+  if (d.usuario) setUser(d.usuario);
+  return d;
+}
+
+/** Solo para el administrador: crea o lista códigos de regalo. */
+export const adminCreateCodes = (clave, dias, cantidad, nota) => api("/api/admin/codigos", { clave, dias, cantidad, nota });
+export const adminListCodes = (clave) => api("/api/admin/codigos/lista", { clave });
 export const formatDate = (ms) => new Date(ms).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
 
 /** Mensaje de error cuando un archivo pasa el límite de páginas del plan. */

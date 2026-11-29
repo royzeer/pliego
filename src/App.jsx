@@ -17,6 +17,7 @@ const ToolPage = lazy(() => import("./pages/ToolPage"));
 const Convertir = lazy(() => import("./pages/Convertir"));
 const GuiasIndex = lazy(() => import("./pages/Guias").then((m) => ({ default: m.GuiasIndex })));
 const GuiaPage = lazy(() => import("./pages/Guias").then((m) => ({ default: m.GuiaPage })));
+const Admin = lazy(() => import("./pages/Admin"));
 const Loading = () => <div className="card muted">Cargando herramienta…</div>;
 
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/tramites" element={<Tramites />} />
           <Route path="/planes" element={<Planes />} />
           <Route path="/pro/activar" element={<Activar />} />
+          <Route path="/pro/admin" element={<Suspense fallback={<Loading />}><Admin /></Suspense>} />
           <Route path="/cuenta" element={<Cuenta />} />
           <Route path="/cuenta/restablecer" element={<Restablecer />} />
           <Route path="/instalar" element={<Instalar />} />

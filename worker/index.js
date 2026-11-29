@@ -2,6 +2,7 @@
 // Las herramientas de PDF no pasan por aquí: corren en el navegador.
 import { crearPago, verificarPago, avisoPago } from "./pagos.js";
 import { handleCuenta, ensureTables } from "./cuentas.js";
+import { crearCodigos, listarCodigos, canjearCodigo } from "./codigos.js";
 
 const MODELS = [
   "@cf/meta/llama-3.2-3b-instruct",
@@ -62,7 +63,8 @@ function buildMessages({ task, text, lang, question, history }) {
 }
 
 const PAGOS = { "/api/pago/crear": crearPago, "/api/pago/verificar": verificarPago };
-const AUTH = new Set(["/api/cuenta/entrar", "/api/cuenta/registro", "/api/cuenta/olvide", "/api/cuenta/restablecer", "/api/cuenta/borrar"]);
+const ADMIN = { "/api/admin/codigos": crearCodigos, "/api/admin/codigos/lista": listarCodigos };
+const AUTH = new Set(["/api/admin/codigos", "/api/admin/codigos/lista", "/api/cuenta/canjear", "/api/cuenta/entrar", "/api/cuenta/registro", "/api/cuenta/olvide", "/api/cuenta/restablecer", "/api/cuenta/borrar"]);
 
 // Límite más estricto para entrar, registrarse y restablecer (contra ataques de adivinar contraseñas).
 const authHits = new Map();
@@ -79,7 +81,7 @@ async function handleApi(request, env) {
   const url = new URL(request.url);
   const path = url.pathname;
   const isCuenta = path.startsWith("/api/cuenta/");
-  if (path !== "/api/ia" && path !== "/api/pago/aviso" && !PAGOS[path] && !isCuenta) return json({ error: "No encontrado." }, 404);
+  if (path !== "/api/ia" && path !== "/api/pago/aviso" && !PAGOS[path] && !ADMIN[path] && !isCuenta) return json({ error: "No encontrado." }, 404);
   if (request.method !== "POST") return json({ error: "Método no permitido." }, 405);
 
   // Aviso automático de Mercado Pago: no trae origen del navegador. Es seguro porque el pago
@@ -99,9 +101,11 @@ async function handleApi(request, env) {
   let body;
   try { body = await request.json(); } catch { return json({ error: "Solicitud inválida." }, 400); }
 
-  if (isCuenta || PAGOS[path]) {
+  if (isCuenta || PAGOS[path] || ADMIN[path]) {
     if (!env.DB || !env.PRO_SECRET) return json({ error: "Las cuentas de Pliego todavía no están activadas." }, 503);
     await ensureTables(env);
+    if (ADMIN[path]) return ADMIN[path](env, body || {}, json);
+    if (path === "/api/cuenta/canjear") return canjearCodigo(env, request, body || {}, json);
     if (isCuenta) return handleCuenta(path, env, request, body || {}, json);
     if (!env.MP_ACCESS_TOKEN) return json({ error: "Los pagos de Pliego Pro todavía no están activados." }, 503);
     return PAGOS[path](env, request, body || {}, json);
