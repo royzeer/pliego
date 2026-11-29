@@ -4,6 +4,7 @@
 import { claveCorrecta, ensureCodigos } from "./codigos.js";
 import { ensureMetricas, diaBogota } from "./metricas.js";
 import { normEmail } from "./cuentas.js";
+import { analiticaCloudflare } from "./cloudflare.js";
 
 const DAY = 86400_000;
 
@@ -40,6 +41,7 @@ export async function resumen(env, body, json) {
   const desde = (dias) => diaBogota(ahora - (dias - 1) * DAY);
   const db = env.DB;
 
+  const cfPromesa = analiticaCloudflare(env, rango);
   const [visitas, serie, filas, usuarios, planes, pagos, pagosRango, ultimosPagos, codigos] = await db.batch([
     db.prepare(`SELECT
         SUM(CASE WHEN dia = ?1 THEN n ELSE 0 END) AS hoy,
@@ -90,6 +92,8 @@ export async function resumen(env, body, json) {
       ultimos: ultimosPagos.results || [],
     },
     codigos: { total: c.total || 0, usados: c.usados || 0 },
+    // Visitas de Cloudflare Web Analytics (null si falta el secreto CF_API_TOKEN).
+    cf: await cfPromesa,
   });
 }
 

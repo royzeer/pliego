@@ -63,10 +63,10 @@ function Lista({ titulo, filas, nombre = (k) => k, vacio = "Todavía no hay dato
   );
 }
 
-function Grafica({ serie, campo, titulo }) {
+function Grafica({ serie, campo, titulo, utc = false }) {
   // Últimos 30 días, con ceros en los días sin datos.
   const porDia = Object.fromEntries(serie.map((d) => [d.dia, d[campo] || 0]));
-  const dias = Array.from({ length: 30 }, (_, i) => new Date(Date.now() - 5 * 3600_000 - (29 - i) * 86400_000).toISOString().slice(0, 10));
+  const dias = Array.from({ length: 30 }, (_, i) => new Date(Date.now() - (utc ? 0 : 5 * 3600_000) - (29 - i) * 86400_000).toISOString().slice(0, 10));
   const valores = dias.map((d) => porDia[d] || 0);
   const max = Math.max(1, ...valores);
   return (
@@ -90,21 +90,34 @@ function Grafica({ serie, campo, titulo }) {
 const grid = (min = 160) => ({ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))`, gap: 14 });
 
 // ------------------------------------------------------------ pestañas
+// Si Cloudflare Web Analytics está conectado, las visitas salen de ahí (tienen historial).
+const conCf = (d) => (d.cf && !d.cf.error ? d.cf : null);
+const nombreDispositivo = (k) => ({ celular: "Celular", mobile: "Celular", computador: "Computador", desktop: "Computador", tablet: "Tableta" }[k] || k);
+
+function AvisoCf({ d }) {
+  if (d.cf?.error) return <div className="alert alert-error">No se pudieron leer las visitas de Cloudflare ({d.cf.error}). Se muestran las de Pliego.</div>;
+  if (!d.cf) return <div className="alert small">Las visitas salen del contador de Pliego, que empezó el 28 de noviembre de 2026. Para ver el historial completo, conecta Cloudflare Web Analytics con el secreto CF_API_TOKEN.</div>;
+  return <p className="small muted">Visitas, páginas, orígenes y países: Cloudflare Web Analytics (días en hora UTC, máximo 30 días).</p>;
+}
+
 function Resumen({ d }) {
   const nombrePlan = (p) => PLAN_NAMES[p] || p;
+  const cf = conCf(d);
+  const v = cf ? cf.visitas : d.visitas;
   return (
     <>
+      <AvisoCf d={d} />
       <div style={grid()}>
-        <Cifra titulo="Visitas hoy" valor={fmt(d.visitas.hoy)} nota="Personas distintas" />
-        <Cifra titulo="Visitas 7 días" valor={fmt(d.visitas.d7)} />
-        <Cifra titulo="Visitas 30 días" valor={fmt(d.visitas.d30)} />
+        <Cifra titulo="Visitas hoy" valor={fmt(v.hoy)} nota={cf ? "Según Cloudflare" : "Personas distintas"} />
+        <Cifra titulo="Visitas 7 días" valor={fmt(v.d7)} />
+        <Cifra titulo="Visitas 30 días" valor={fmt(v.d30)} />
         <Cifra titulo="Cuentas creadas" valor={fmt(d.usuarios.total)} nota={`${fmt(d.usuarios.nuevos7)} nuevas en 7 días`} />
         <Cifra titulo="Con Pro ahora" valor={fmt(d.usuarios.pro)} nota={d.usuarios.planes.map((p) => `${nombrePlan(p.plan)}: ${p.n}`).join(" · ") || "Nadie todavía"} />
         <Cifra titulo="Ingresos totales" valor={pesos(d.pagos.total.total)} nota={`${fmt(d.pagos.total.n)} pagos`} />
       </div>
-      <Grafica serie={d.serie} campo="visitas" titulo="Visitas por día" />
+      <Grafica serie={cf ? cf.serie : d.serie} campo="visitas" titulo="Visitas por día" utc={!!cf} />
       <div style={grid(150)}>
-        <Cifra titulo="Páginas vistas" valor={fmt(d.totales.paginas)} nota="En el periodo elegido" />
+        <Cifra titulo="Páginas vistas" valor={fmt(cf ? cf.paginasVistas : d.totales.paginas)} nota="En el periodo elegido" />
         <Cifra titulo="Herramientas usadas" valor={fmt(d.totales.usos)} nota="Tareas terminadas" />
         <Cifra titulo="Descargas" valor={fmt(d.totales.descargas)} />
         <Cifra titulo="Conversiones" valor={fmt(d.totales.conversiones)} />
@@ -113,23 +126,25 @@ function Resumen({ d }) {
       </div>
       <div style={grid(280)}>
         <Lista titulo="Herramientas más usadas" filas={d.herramientas.slice(0, 8)} nombre={nombreHerramienta} />
-        <Lista titulo="De dónde llegan" filas={d.origenes} nombre={(k) => (k === "directo" ? "Directo o sin dato" : k)} />
+        <Lista titulo="De dónde llegan" filas={cf ? cf.origenes : d.origenes} nombre={(k) => (k === "directo" ? "Directo o sin dato" : k)} />
+        {cf && <Lista titulo="Países" filas={cf.paises} />}
       </div>
     </>
   );
 }
 
 function Uso({ d }) {
+  const cf = conCf(d);
   return (
     <>
       <Grafica serie={d.serie} campo="usos" titulo="Herramientas usadas por día" />
       <div style={grid(280)}>
         <Lista titulo="Herramientas más usadas" filas={d.herramientas} nombre={nombreHerramienta} />
         <Lista titulo="Conversiones más pedidas" filas={d.conversiones} nombre={nombreConversion} />
-        <Lista titulo="Páginas más vistas" filas={d.paginas} nombre={(k) => (k === "inicio" ? "Inicio" : `/${k}`)} />
+        <Lista titulo="Páginas más vistas" filas={cf ? cf.paginas : d.paginas} nombre={(k) => (cf ? k : k === "inicio" ? "Inicio" : `/${k}`)} />
         <Lista titulo="Descargas por tipo de archivo" filas={d.descargas} nombre={(k) => k.toUpperCase()} />
         <Lista titulo="Inteligencia artificial" filas={d.ia} nombre={(k) => NOMBRES_IA[k] || k} />
-        <Lista titulo="Celular o computador" filas={d.dispositivos} nombre={(k) => (k === "celular" ? "Celular" : "Computador")} />
+        <Lista titulo="Celular o computador" filas={cf ? cf.dispositivos : d.dispositivos} nombre={nombreDispositivo} />
       </div>
       <p className="small muted">OCR en el periodo: {fmt(d.totales.ocr)} páginas leídas.</p>
     </>
