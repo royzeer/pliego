@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { NavLink, Link, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Link, Outlet, useNavigate, useLocation } from "react-router-dom";
 import Logo from "./Logo";
 import Icon from "./Icon";
 import { TOOLS } from "../data/tools";
 import { getTheme, setTheme } from "../lib/stats";
 import { InstallBanner } from "./Install";
 import ShareNudge from "./ShareNudge";
+import { trackPage } from "../lib/metrics";
 import { usePro, useUser } from "../lib/pro";
 
 const NAV = [
@@ -89,6 +90,8 @@ export function TopBar({ title, subtitle }) {
 
 export default function Layout() {
   useEffect(() => { document.documentElement.dataset.theme = getTheme(); }, []);
+  const { pathname } = useLocation();
+  useEffect(() => { trackPage(pathname); }, [pathname]);
   return (
     <div className="shell">
       <div className="app">

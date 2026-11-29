@@ -3,6 +3,7 @@
 import { PDFDocument, StandardFonts, rgb, degrees, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup } from "@cantoo/pdf-lib";
 import { readBytes, pdfBlob, baseName, canvasToBlob } from "./files";
 import { openPdf, renderPage, closePdf } from "./render";
+import { track } from "./metrics";
 import { pagesError } from "./pro";
 import { PRO_LIMITS } from "../data/tools";
 
@@ -268,6 +269,7 @@ export async function ocr(file, { lang, maxPages, output }, onProgress) {
     await worker.terminate();
     await closePdf(pdfjsDoc);
   }
+  track("ocr", "paginas", pdfjsDoc.numPages);
   if (output === "txt") return { blob: new Blob([text], { type: "text/plain;charset=utf-8" }), name: `${baseName(file.name)}_ocr.txt` };
   return { blob: pdfBlob(await out.save()), name: `${baseName(file.name)}_buscable.pdf` };
 }

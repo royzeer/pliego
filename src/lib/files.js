@@ -1,3 +1,4 @@
+import { track } from "./metrics";
 export const MB = 1024 * 1024;
 
 export const readBytes = async (file) => new Uint8Array(await file.arrayBuffer());
@@ -24,6 +25,7 @@ export const downloadBlob = (blob, name) => {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 4000);
+  track("descarga", (String(name).match(/\.([a-z0-9]{1,5})$/i)?.[1] || "otro").toLowerCase());
   // Avisa a la página que hubo una descarga (para el aviso de compartir)
   try { window.dispatchEvent(new CustomEvent("pliego-descarga", { detail: { name } })); } catch { /* sin eventos */ }
 };

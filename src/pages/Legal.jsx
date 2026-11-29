@@ -84,7 +84,9 @@ export function Privacidad() {
         <p>Usamos tu correo solo para tu cuenta: entrar, restablecer la contraseña y temas de tus pagos. Para iniciar sesión usamos una cookie propia y necesaria, que no sirve para publicidad. Puedes borrar tu cuenta cuando quieras desde Mi cuenta.</p>
 
         <h2>6. Estadísticas de visitas</h2>
-        <p>Podemos usar herramientas de medición (como las estadísticas de Cloudflare) para saber cuántas personas visitan el sitio y qué páginas usan. Esa información es agregada y no incluye el contenido de tus archivos.</p>
+        <p>Para saber qué mejorar, Pliego cuenta de forma anónima cuántas visitas recibe cada día, qué páginas y herramientas se usan, qué conversiones se piden, cuántas descargas se hacen, cuántas páginas pasan por OCR y cuántas veces se usa la IA. También cuenta si la visita llegó desde otro sitio (solo el nombre del sitio, por ejemplo google.com) y si fue desde celular o computador.</p>
+        <p>Son solo contadores por día, como "Unir PDF: 25 usos". No guardamos tus archivos, su contenido, sus nombres, tu dirección IP, tu correo ni ningún dato que te identifique, y no se usan cookies para esto. Para no contar dos veces la misma visita en un día, tu navegador guarda solo la fecha de tu última visita en su almacenamiento local.</p>
+        <p>También podemos usar las estadísticas de Cloudflare, que son agregadas y no incluyen el contenido de tus archivos.</p>
 
         <h2>7. Pagos</h2>
         <p>Los pagos de Pliego Pro se hacen en Mercado Pago. Tus datos de pago (tarjeta, cuenta bancaria, correo) los recibe y trata Mercado Pago según su propia política de privacidad; Pliego no los ve ni los guarda.</p>

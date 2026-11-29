@@ -1,4 +1,6 @@
 // Estadísticas guardadas solo en este navegador (no salen del dispositivo).
+import { track } from "./metrics";
+
 const KEY = "pliego.stats.v1";
 const RECENT = "pliego.recent.v1";
 
@@ -10,6 +12,7 @@ const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } ca
 export const getStats = () => read(KEY, { files: 0, savedBytes: 0, tasks: 0, lastIn: 0, lastOut: 0, today: "", todayTasks: 0 });
 
 export function recordTask({ toolId, files, inBytes, outBytes }) {
+  track("uso", toolId);
   const s = getStats();
   const today = new Date().toISOString().slice(0, 10);
   s.files += files;

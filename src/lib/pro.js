@@ -171,6 +171,9 @@ export async function redeemCode(codigo) {
 /** Solo para el administrador: crea o lista códigos de regalo. */
 export const adminCreateCodes = (clave, dias, cantidad, nota) => api("/api/admin/codigos", { clave, dias, cantidad, nota });
 export const adminListCodes = (clave) => api("/api/admin/codigos/lista", { clave });
+export const adminSummary = (clave, rango) => api("/api/admin/resumen", { clave, rango });
+export const adminUsers = (clave, buscar) => api("/api/admin/usuarios", { clave, buscar });
+export const adminSetPro = (clave, correo, dias, quitar = false) => api("/api/admin/pro", { clave, correo, dias, quitar });
 export const formatDate = (ms) => new Date(ms).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
 
 /** Mensaje de error cuando un archivo pasa el límite de páginas del plan. */

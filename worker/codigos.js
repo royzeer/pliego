@@ -1,5 +1,5 @@
 // Códigos de regalo de Pliego Pro.
-// Roycer los crea desde /pro/admin con su clave de administrador (secreto ADMIN_SECRET en Cloudflare).
+// Roycer los crea desde el panel /pro/admin con su clave de administrador (secreto ADMIN_SECRET en Cloudflare).
 // Cada código sirve una sola vez y suma sus días al Pro de la cuenta que lo canjea, igual que un pago.
 import { currentUser, publicUser } from "./cuentas.js";
 
@@ -9,14 +9,14 @@ const enc = new TextEncoder();
 const ALFABETO = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 
 let ready = false;
-async function ensureTabla(env) {
+export async function ensureCodigos(env) {
   if (ready) return;
   await env.DB.prepare("CREATE TABLE IF NOT EXISTS codigos (codigo TEXT PRIMARY KEY, dias INTEGER NOT NULL, nota TEXT, creado INTEGER NOT NULL, usado_por TEXT, usado INTEGER)").run();
   ready = true;
 }
 
 const sha256 = async (s) => new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(String(s))));
-async function claveCorrecta(env, clave) {
+export async function claveCorrecta(env, clave) {
   if (!env.ADMIN_SECRET || typeof clave !== "string" || !clave) return false;
   const [a, b] = await Promise.all([sha256(clave), sha256(env.ADMIN_SECRET)]);
   let diff = 0;
@@ -43,7 +43,7 @@ export async function crearCodigos(env, body, json) {
   if (!(dias >= 1 && dias <= 3650)) return json({ error: "Los días deben ser entre 1 y 3650." }, 400);
   if (!(cantidad >= 1 && cantidad <= 50)) return json({ error: "Puedes crear entre 1 y 50 códigos a la vez." }, 400);
   const nota = String(body?.nota || "").slice(0, 100);
-  await ensureTabla(env);
+  await ensureCodigos(env);
   const codigos = Array.from({ length: cantidad }, nuevoCodigo);
   const ahora = Date.now();
   await env.DB.batch(codigos.map((c) => env.DB.prepare("INSERT INTO codigos (codigo, dias, nota, creado) VALUES (?, ?, ?, ?)").bind(c, dias, nota, ahora)));
@@ -54,7 +54,7 @@ export async function crearCodigos(env, body, json) {
 export async function listarCodigos(env, body, json) {
   if (!env.ADMIN_SECRET) return json({ error: "Falta crear el secreto ADMIN_SECRET en Cloudflare." }, 503);
   if (!(await claveCorrecta(env, body?.clave))) return json({ error: "Clave de administrador incorrecta." }, 401);
-  await ensureTabla(env);
+  await ensureCodigos(env);
   const { results } = await env.DB.prepare(
     "SELECT c.codigo, c.dias, c.nota, c.creado, c.usado, u.correo AS usado_por FROM codigos c LEFT JOIN usuarios u ON u.id = c.usado_por ORDER BY c.creado DESC LIMIT 100",
   ).all();
@@ -67,7 +67,7 @@ export async function canjearCodigo(env, request, body, json) {
   if (!u) return json({ error: "Inicia sesión o crea tu cuenta para usar el código." }, 401);
   const codigo = normCodigo(body?.codigo);
   if (!codigo) return json({ error: "Ese código no es válido. Revisa que esté completo." }, 400);
-  await ensureTabla(env);
+  await ensureCodigos(env);
   const fila = await env.DB.prepare("SELECT dias, usado_por FROM codigos WHERE codigo = ?").bind(codigo).first();
   if (!fila) return json({ error: "Ese código no existe. Revisa que esté bien escrito." }, 404);
   if (fila.usado_por) return json({ error: "Ese código ya fue usado." }, 409);

@@ -44,7 +44,7 @@ export function FormatBar({ from, to }) {
 export function UniversalTool({ from, to, tool }) {
   const [file, setFile] = useState(null);
   const [imageFormat, setImageFormat] = useState("jpg");
-  const task = useTask(tool?.id || `convertir-${from}-${to}`);
+  const task = useTask(tool?.id || `convertir-${from}-${to}`, `${from}-a-${to}`);
   const accept = FORMATS[from].exts.join(",");
   const ocr = from === "imagen";
 

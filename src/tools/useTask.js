@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { downloadBlob, MB } from "../lib/files";
 import { recordTask } from "../lib/stats";
+import { track } from "../lib/metrics";
 import { PRO_LIMITS } from "../data/tools";
 import { getLimits, isPro } from "../lib/pro";
 
 /** Maneja el ciclo de una tarea: validar, procesar, mostrar progreso y resultado. */
-export default function useTask(toolId) {
+export default function useTask(toolId, conversion) {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState("");
   const [result, setResult] = useState(null);
@@ -32,6 +33,7 @@ export default function useTask(toolId) {
       const res = await fn(onProgress);
       setResult(res);
       recordTask({ toolId, files: files.length, inBytes: total, outBytes: res?.blob?.size });
+      if (conversion) track("conversion", conversion);
     } catch (err) {
       console.error(err);
       setError(err?.message || "Algo salió mal. Intenta de nuevo.");
