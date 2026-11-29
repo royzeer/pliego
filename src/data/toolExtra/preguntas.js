@@ -1,0 +1,23 @@
+// Preguntas frecuentes adicionales, propias de cada herramienta.
+export default {
+  "eliminar-paginas": [["¿Puedo recuperar una página que borré?", "En la copia nueva no, pero tu archivo original sigue igual en tu dispositivo. Vuelve a subirlo y elimina solo las páginas correctas."]],
+  "extraer-paginas": [["¿Puedo extraer páginas de varios PDF a la vez?", "La herramienta trabaja con un archivo por vez. Extrae de cada PDF lo que necesites y luego junta los resultados con Unir PDF."], ["¿Las páginas extraídas mantienen sus enlaces?", "Los enlaces a sitios web se mantienen. Los enlaces internos que llevaban a páginas que no extrajiste dejan de funcionar."]],
+  "varias-por-hoja": [["¿Sirve para imprimir a doble cara?", "Sí. Crea el PDF con varias páginas por hoja y después activa la impresión a doble cara en tu impresora."]],
+  "powerpoint-a-pdf": [["¿Se incluyen las notas del orador?", "No. El PDF muestra solo las diapositivas, sin las notas que escribiste para presentar."]],
+  "excel-a-pdf": [["¿Se ven las fórmulas en el PDF?", "No. En el PDF aparece el resultado de cada fórmula, tal como lo ves en la celda."], ["¿Puedo elegir solo una hoja?", "Se convierten todas las hojas del libro. Si quieres solo una, guarda una copia del archivo con esa hoja y conviértela."]],
+  "html-a-pdf": [["¿Se mantienen los enlaces?", "El contenido se guarda como se ve en pantalla. Los enlaces pueden no quedar activos en el PDF, así que si son importantes, escribe la dirección completa en el texto."], ["¿Puedo pegar el código desde el celular?", "Sí. Pega el código en el panel y elige el tamaño de hoja, igual que en el computador."]],
+  "pdf-a-jpg": [["¿Las imágenes tienen fondo transparente?", "No. Cada página se guarda con su fondo, normalmente blanco, tal como se ve en el PDF."], ["¿Puedo convertir solo una página?", "Extrae primero esa página con Extraer páginas y luego conviértela a imagen."]],
+  "pdf-a-powerpoint": [["¿Conserva el formato panorámico?", "Sí. Las diapositivas toman el tamaño de las páginas del PDF, así que una presentación panorámica sigue siendo panorámica."], ["¿Se sube mi archivo?", "No. La conversión se hace en tu navegador y el archivo no sale de tu dispositivo."]],
+  "pdf-a-excel": [["¿Funciona con facturas electrónicas?", "Sí, si el PDF de la factura tiene texto. Revisa que los valores hayan quedado en la columna correcta."]],
+  "pdf-a-pdfa": [["¿Qué significa la b de PDF/A-2b?", "Es el nivel de conformidad básico: garantiza que el documento se vea igual en el futuro. Es el que piden la mayoría de repositorios y entidades."]],
+  "extraer-texto": [["¿Puedo abrir el .txt en el celular?", "Sí. Cualquier celular abre archivos de texto con su visor de archivos o con una app de notas."]],
+  "rotar-pdf": [["¿El giro queda guardado al abrirlo en otro programa?", "Sí. El giro se guarda en el archivo, así que el PDF se ve derecho en cualquier lector, en el celular o en el computador."]],
+  "numeros-de-pagina": [["¿Puedo numerar solo algunas páginas?", "La numeración se aplica a todo el documento. Si quieres excluir páginas, sepáralas, numera la parte que necesitas y vuelve a unir."], ["¿Puedo usar el formato Página 1 de 10?", "Elige el formato 1 de 10. Si quieres agregar la palabra Página, usa Encabezado y pie con Página {n} de {total}."]],
+  "marca-de-agua": [["¿La marca sale en todas las páginas?", "Sí. Se agrega en diagonal sobre cada página del documento."]],
+  "recortar-pdf": [["¿Puedo recortar solo una página?", "El recorte se aplica a todas las páginas. Para recortar una sola, extráela, recórtala y vuelve a unirla con el resto."], ["¿Cuántos milímetros debo recortar?", "Depende del margen que quieras quitar. Para bordes de escaneo, entre 5 y 10 milímetros suele ser suficiente."]],
+  "desbloquear-pdf": [["¿Es legal quitarle la contraseña a un PDF?", "Sí, cuando el documento es tuyo o tienes autorización para usarlo. No uses la herramienta con archivos de terceros sin permiso."]],
+  "comparar-pdf": [["¿Puedo comparar un PDF con un Word?", "Convierte primero el Word a PDF con Word a PDF y luego compara los dos PDF. Si el PDF quedó como imagen, pásalo por OCR antes."]],
+  "resumir-pdf": [["¿Puedo resumir un PDF escaneado?", "Primero pásalo por OCR PDF para que tenga texto. Después ya lo puedes resumir."]],
+  "traducir-pdf": [["¿Puedo traducir de español a inglés?", "Sí. Elige inglés como idioma de destino y el texto se traduce desde el idioma en que esté el documento."]],
+  "chat-pdf": [["¿Puedo preguntar en inglés?", "Puedes escribir en el idioma que quieras. Las respuestas salen en español."]],
+};

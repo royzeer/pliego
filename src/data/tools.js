@@ -114,3 +114,11 @@ export const TRAMITES = [
   { id: "revisar", name: "Revisar antes de subir", tag: "Todos", tool: "revisor", desc: "Evita que una plataforma te rechace el archivo." },
   { id: "escaneo", name: "Unir escaneo doble cara", tag: "Estudio", tool: "intercalar-pdf", desc: "Escaneaste caras y reversos por separado: júntalos en orden." },
 ];
+
+// Consejos de la página Trámites (se usan en la app y en la página para Google)
+export const TRAMITE_TIPS = [
+  "Revisa el peso máximo que pide la plataforma (casi siempre aparece junto al botón de subir).",
+  "Si te piden un solo archivo, une todo con el Paquete de documentos.",
+  "Pásalo por el Revisor: detecta contraseñas, páginas giradas y páginas en blanco.",
+  "Ponle un nombre claro, por ejemplo Apellido_Nombre_Documento.pdf.",
+];

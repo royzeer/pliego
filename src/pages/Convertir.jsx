@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import Icon from "../components/Icon";
 import { TopBar } from "../components/Layout";
 import { AdSlot } from "../components/Parts";
-import { pairCopy, parsePairSlug, pairPath, DEDICATED } from "../data/formats";
+import { pairCopy, parsePairSlug, pairPath, DEDICATED, FORMATS } from "../data/formats";
 import { FormatBar, UniversalTool } from "../tools/Universal";
 import NotFound from "./NotFound";
 
@@ -25,14 +25,20 @@ export default function Convertir() {
       <FormatBar from={from} to={to} />
       <UniversalTool key={par} from={from} to={to} />
       <section className="guide">
-        <div className="card">
-          <h2>Cómo convertir</h2>
-          <p className="muted" style={{ marginBottom: 14 }}>{copy.intro}</p>
+        <article className="card guide-body">
+          <h2>Para qué sirve convertir {FORMATS[from].name} a {FORMATS[to].name}</h2>
+          {copy.why && <p>{copy.why}</p>}
+          <p>{copy.intro}</p>
+          {copy.uses.length > 0 && (<><h2>Cuándo te sirve</h2><ul>{copy.uses.map((s) => <li key={s}>{s}</li>)}</ul></>)}
+          <h2>Cómo convertir paso a paso</h2>
           <ol>{copy.steps.map((s) => <li key={s}>{s}</li>)}</ol>
-          <div className="faq" style={{ marginTop: 18 }}>
+          {copy.keep && (<><h2>Qué se conserva</h2><p>{copy.keep}</p></>)}
+          {copy.tips.length > 0 && (<><h2>Consejos</h2><ul>{copy.tips.map((s) => <li key={s}>{s}</li>)}</ul></>)}
+          <h2>Preguntas frecuentes</h2>
+          <div className="faq">
             {copy.faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
           </div>
-        </div>
+        </article>
         <AdSlot />
       </section>
     </>

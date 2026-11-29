@@ -145,14 +145,21 @@ export function ErrorBox({ message }) {
 export function AdSlot() {
   const pro = usePro();
   if (pro) return null; // Pro no tiene anuncios
+  if (!(ADSENSE.client && ADSENSE.slot)) {
+    // Mientras no exista el bloque de anuncio, el espacio muestra información útil y no un recuadro vacío.
+    return (
+      <aside className="ad-slot side-note" aria-label="Cómo cuida Pliego tus archivos">
+        <Icon name="IconShieldLock" size={22} />
+        <strong>Tus archivos se quedan contigo</strong>
+        <p className="small muted">Las herramientas de Pliego trabajan dentro de tu navegador. Tus documentos no se suben a ningún servidor y desaparecen al cerrar la página.</p>
+        <p className="small"><Link to="/privacidad">Lee la política de privacidad</Link> · <Link to="/guias">Ver guías</Link></p>
+      </aside>
+    );
+  }
   return (
     <aside className="ad-slot" aria-label="Publicidad">
       <span className="ad-label">Publicidad</span>
-      {ADSENSE.client && ADSENSE.slot ? (
-        <AdUnit />
-      ) : (
-        <div className="faint small" style={{ flex: 1, display: "grid", placeItems: "center", textAlign: "center" }}>Espacio para anuncio</div>
-      )}
+      <AdUnit />
     </aside>
   );
 }
@@ -176,6 +183,11 @@ function AdIns() {
   return <ins ref={ref} className="adsbygoogle" style={{ display: "block", flex: 1 }} data-ad-client={ADSENSE.client} data-ad-slot={ADSENSE.slot} data-ad-format="auto" data-full-width-responsive="true" />;
 }
 
+const Items = ({ items, ordered }) => {
+  const Tag = ordered ? "ol" : "ul";
+  return <Tag>{items.map((s) => <li key={s}>{s}</li>)}</Tag>;
+};
+
 export function Guide({ tool }) {
   const limit = tool.limitFree || `${FREE_LIMITS.maxFileMB} MB por archivo`;
   const g = getGuide(tool.id);
@@ -186,10 +198,16 @@ export function Guide({ tool }) {
   ];
   return (
     <section className="guide">
-      <div className="card">
-        <h2>Cómo usar {tool.name}</h2>
-        {g?.intro && <p className="muted" style={{ marginBottom: 14 }}>{g.intro}</p>}
-        <ol>{steps.map((s) => <li key={s}>{s}</li>)}</ol>
+      <article className="card guide-body">
+        <h2>Qué hace {tool.name}</h2>
+        {g?.intro && <p>{g.intro}</p>}
+        {(g?.about || []).map((p) => <p key={p}>{p}</p>)}
+        <h2>Cómo usar {tool.name} paso a paso</h2>
+        <Items items={steps} ordered />
+        {g?.example && (<><h3>Un ejemplo</h3><p>{g.example}</p></>)}
+        {g?.when?.length > 0 && (<><h2>Cuándo conviene usarla</h2><Items items={g.when} /></>)}
+        {g?.tips?.length > 0 && (<><h2>Consejos</h2><Items items={g.tips} /></>)}
+        {g?.note && (<><h2>Qué tener en cuenta</h2><p>{g.note}</p></>)}
         {GUIDE_SLUGS[tool.id] && (
           <p style={{ marginTop: 14 }}>
             <Link to={`/guias/${GUIDE_SLUGS[tool.id]}`} className="btn"><Icon name="IconBook" size={16} /> Leer la guía completa</Link>
@@ -200,24 +218,17 @@ export function Guide({ tool }) {
             {EXTRA_GUIDES[tool.id].map((x) => <li key={x.slug}><Link to={`/guias/${x.slug}`}>{x.title}</Link></li>)}
           </ul>
         )}
-        <div className="faq" style={{ marginTop: 18 }}>
+        <h2>Preguntas frecuentes</h2>
+        <div className="faq">
           {(g?.faqs || []).map(([q, a]) => (
             <details key={q}><summary>{q}</summary><p>{a}</p></details>
           ))}
-          <details>
-            <summary>¿Es gratis y sin límite de usos?</summary>
-            <p>Sí. Puedes usar {tool.name} las veces que quieras. En el plan gratis el límite es por archivo: {limit}. Pliego Pro sube esos límites y quita los anuncios.</p>
-          </details>
-          <details>
-            <summary>¿Mis archivos se suben a internet?</summary>
-            <p>{tool.engine === "navegador" ? "No. Esta herramienta trabaja dentro de tu navegador: el archivo nunca sale de tu dispositivo." : "El archivo no se sube. Pliego saca el texto en tu dispositivo y solo ese texto se envía a la IA de Cloudflare para procesarlo; no se guarda."}</p>
-          </details>
-          <details>
-            <summary>¿Funciona en el celular?</summary>
-            <p>Sí. Pliego funciona en cualquier navegador moderno, en el celular o el computador.</p>
-          </details>
         </div>
-      </div>
+        <p className="small muted" style={{ marginTop: 16 }}>
+          {tool.name} es gratis y sin límite de usos; en el plan gratis el límite es por archivo: {limit}.{" "}
+          {tool.engine === "navegador" ? "Trabaja dentro de tu navegador, en el celular o el computador, y el archivo nunca sale de tu dispositivo." : "El archivo no se sube: Pliego saca el texto en tu dispositivo y solo ese texto se envía a la IA de Cloudflare, que no lo guarda."}
+        </p>
+      </article>
       <AdSlot />
     </section>
   );

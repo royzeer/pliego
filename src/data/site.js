@@ -8,7 +8,7 @@ export const SITE = {
   tagline: "Herramientas PDF gratis y sin límite de usos, pensadas para tus trámites",
   description:
     "Une, comprime, divide y convierte PDF gratis y sin límite de usos. Cédula por ambas caras, comprimir a peso exacto y más. Tus archivos se procesan en tu dispositivo.",
-  updated: "28 de noviembre de 2026",
+  updated: "29 de noviembre de 2026",
 };
 
 // Imágenes propias de Pliego (carpeta public/imagenes). Sirven para Google Imágenes,
@@ -44,8 +44,8 @@ export const PAGES = [
   { path: "/tramites", title: "Documentos listos para trámites en Colombia — Pliego", description: "Cédula por ambas caras, PDF de máximo 1 o 2 MB, paquete de hoja de vida y revisor antes de subir. Deja tus documentos como los piden las plataformas.", h1: "Trámites" },
   { path: "/planes", title: "Planes — Pliego", description: "Pliego es gratis y sin límite de usos. Pliego Pro cuesta $9.900 por 30 días o $99.000 por un año: archivos más grandes, documentos más largos, sin anuncios.", h1: "Planes" },
   { path: "/instalar", title: "Instalar Pliego en Android, iPhone y computador", description: "Instala Pliego como app en tu celular o computador: se abre en pantalla completa, sin barra del navegador, y funciona sin internet. Gratis.", h1: "Instala Pliego en tu celular" },
-  { path: "/acerca", title: "Acerca de Pliego", description: "Qué es Pliego, quién lo hace y por qué tus archivos se procesan en tu propio dispositivo.", h1: "Acerca de Pliego" },
-  { path: "/contacto", title: "Contacto — Pliego", description: "Escríbenos para reportar un error, sugerir una herramienta o preguntar por los planes.", h1: "Contacto" },
-  { path: "/privacidad", title: "Política de privacidad — Pliego", description: "Cómo Pliego trata tus archivos y datos: los PDF se procesan en tu dispositivo y no se suben a ningún servidor.", h1: "Política de privacidad" },
-  { path: "/terminos", title: "Términos de uso — Pliego", description: "Condiciones para usar las herramientas de Pliego.", h1: "Términos de uso" },
+  { path: "/acerca", title: "Acerca de Pliego: qué es, para quién es y quién lo hace", description: "Qué es Pliego, para quién es, por qué existe, quién lo hace y por qué tus archivos se procesan en tu propio dispositivo y no se suben a internet.", h1: "Acerca de Pliego" },
+  { path: "/contacto", title: "Contacto — Pliego", description: "Escríbenos a hola@pliego.lat para reportar un error, sugerir una herramienta, preguntar por Pliego Pro o por publicidad.", h1: "Contacto" },
+  { path: "/privacidad", title: "Política de privacidad — Pliego", description: "Cómo Pliego trata tus archivos y datos: los PDF se procesan en tu dispositivo, qué cookies usa, publicidad de Google AdSense y tus derechos.", h1: "Política de privacidad" },
+  { path: "/terminos", title: "Términos de uso — Pliego", description: "Condiciones para usar Pliego: uso permitido, responsabilidad sobre tus archivos, trámites, publicidad, Pliego Pro y cambios en los términos.", h1: "Términos de uso" },
 ];

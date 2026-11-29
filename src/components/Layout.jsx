@@ -17,6 +17,17 @@ const NAV = [
   { to: "/planes", icon: "IconCrown", label: "Planes" },
 ];
 
+// Menú con nombres, visible en todas las páginas
+const MENU = [
+  { to: "/", label: "Inicio", end: true },
+  { to: "/herramientas", label: "Herramientas" },
+  { to: "/tramites", label: "Trámites" },
+  { to: "/guias", label: "Guías" },
+  { to: "/planes", label: "Planes" },
+  { to: "/acerca", label: "Acerca de" },
+  { to: "/contacto", label: "Contacto" },
+];
+
 const normalize = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 function Search() {
@@ -111,17 +122,27 @@ export default function Layout() {
           </div>
         </nav>
         <main className="main">
-          <Link to="/" className="brand" aria-label="Pliego, inicio">
-            <Logo height={40} />
-          </Link>
+          <div className="site-head">
+            <Link to="/" className="brand" aria-label="Pliego, inicio">
+              <Logo height={40} />
+            </Link>
+            <nav className="menu" aria-label="Menú">
+              {MENU.map((m) => (
+                <NavLink key={m.to} to={m.to} end={m.end} className={({ isActive }) => (isActive ? "active" : undefined)}>{m.label}</NavLink>
+              ))}
+            </nav>
+          </div>
           <InstallBanner />
           <Outlet />
           <ShareNudge />
           <footer className="footer">
-            <span>© {new Date().getFullYear()} Pliego · Tus archivos se procesan en tu dispositivo</span>
+            <span>© {new Date().getFullYear()} Pliego · Tus archivos se procesan en tu dispositivo · <a href="mailto:hola@pliego.lat">hola@pliego.lat</a></span>
             <nav>
+              <Link to="/">Inicio</Link>
               <Link to="/herramientas">Herramientas</Link>
+              <Link to="/tramites">Trámites</Link>
               <Link to="/guias">Guías</Link>
+              <Link to="/planes">Planes</Link>
               <Link to="/instalar">Instalar app</Link>
               <Link to="/acerca">Acerca de</Link>
               <Link to="/contacto">Contacto</Link>

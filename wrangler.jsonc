@@ -10,7 +10,8 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "404-page",
+    // Las rutas que no existen reciben dist/404.html con estado 404 (lo crea scripts/prerender.mjs).
     // Solo las rutas /api/ pasan por el Worker; todo lo demás se sirve directo y gratis.
     "run_worker_first": ["/api/*"]
   },

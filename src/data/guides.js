@@ -1,7 +1,15 @@
 // Guías de cada herramienta: texto útil para el usuario y para Google.
+import tramites from "./toolExtra/tramites.js";
+import organizar from "./toolExtra/organizar.js";
+import optimizarConvertir from "./toolExtra/optimizar-convertir.js";
+import editarSeguridadIa from "./toolExtra/editar-seguridad-ia.js";
+import ejemplos from "./toolExtra/ejemplos.js";
+import notas from "./toolExtra/notas.js";
+import preguntas from "./toolExtra/preguntas.js";
+
 // intro: explicación corta. steps: pasos. faqs: preguntas frecuentes propias de la herramienta.
 
-export const GUIDES = {
+const BASE = {
   "cedula-ambas-caras": {
     intro: "Bancos, EPS, universidades y empresas suelen pedir la cédula por ambas caras en una sola hoja. Con esta herramienta subes una foto del frente y otra del reverso, y Pliego las pone en una hoja carta o A4 a tamaño real (85,6 × 54 mm), listas para imprimir o enviar.",
     steps: ["Toma una foto del frente de tu cédula sobre una mesa oscura, sin flash.", "Toma la foto del reverso de la misma forma.", "Sube las dos fotos. Si alguna sale girada, usa el botón de girar.", "Elige carta o A4 y descarga el PDF."],
@@ -104,7 +112,7 @@ export const GUIDES = {
   "extraer-texto": {
     intro: "Copia todo el texto de un PDF a un archivo .txt, separado por páginas.",
     steps: ["Sube tu PDF.", "Haz clic en Extraer texto y descarga el .txt."],
-    faqs: [["¿Funciona con PDF escaneados?", "No: un escaneo es una imagen. Para eso se necesita OCR, que llega pronto a Pliego."]],
+    faqs: [["¿Funciona con PDF escaneados?", "No directamente: un escaneo es una imagen. Primero pásalo por OCR PDF, que lee las letras de la imagen."]],
   },
   "rotar-pdf": {
     intro: "Gira todas las páginas de un PDF o solo algunas, 90° a la derecha, 90° a la izquierda o 180°.",
@@ -250,5 +258,16 @@ export const GUIDES = {
     ],
   },
 };
+
+// Texto propio de cada herramienta: qué hace, cuándo conviene, consejos y más preguntas.
+const EXTRA = { ...tramites, ...organizar, ...optimizarConvertir, ...editarSeguridadIa };
+
+export const GUIDES = Object.fromEntries(
+  Object.entries(BASE).map(([id, g]) => {
+    const x = EXTRA[id] || {};
+    const e = ejemplos[id] || {};
+    return [id, { ...g, about: x.about || [], example: e.example || "", note: notas[id] || "", when: x.when || [], tips: x.tips || [], faqs: [...(g.faqs || []), ...(x.faqs || []), ...(e.faqs || []), ...(preguntas[id] || [])] }];
+  }),
+);
 
 export const getGuide = (id) => GUIDES[id];

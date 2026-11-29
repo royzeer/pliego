@@ -53,6 +53,16 @@ export const EXTRA_GUIDES = {
   "liquidacion": [{ slug: "prima-de-diciembre-2026-como-calcularla", title: "Prima de diciembre 2026: cómo calcularla y hasta cuándo la deben pagar" }],
   "derecho-de-peticion": [{ slug: "derecho-de-peticion-a-una-eps", title: "Derecho de petición a una EPS: modelo, plazos y qué hacer si no responde" }],
   "cuenta-de-cobro": [{ slug: "cuenta-de-cobro-para-contratistas-y-seguridad-social-2026", title: "Cuenta de cobro para contratistas en 2026: qué adjuntar y cuánto pagar de seguridad social" }],
-  "unir-pdf": [{ slug: "como-unir-pdf-en-iphone-sin-aplicaciones", title: "Cómo unir PDF en iPhone sin instalar aplicaciones" }],
+  "unir-pdf": [
+    { slug: "como-unir-pdf-en-iphone-sin-aplicaciones", title: "Cómo unir PDF en iPhone sin instalar aplicaciones" },
+    { slug: "como-unir-varios-pdf-en-uno-sin-errores", title: "Cómo unir varios PDF en uno sin errores: orden, peso y revisión" },
+  ],
+  "comprimir-pdf": [{ slug: "como-comprimir-un-pdf-sin-perder-calidad", title: "Cómo comprimir un PDF sin perder calidad" }],
+  "pdf-a-word": [{ slug: "diferencia-entre-pdf-y-word", title: "Diferencia entre PDF y Word: cuándo usar cada uno" }],
+  "proteger-pdf": [{ slug: "como-proteger-un-pdf-con-contrasena-y-compartirlo-seguro", title: "Cómo proteger un PDF con contraseña y compartirlo de forma segura" }],
+  "convertidor": [{ slug: "que-es-un-pdf-y-por-que-se-usa-tanto", title: "Qué es un PDF y por qué lo piden en todos los trámites" }],
+  "ocr-pdf": [{ slug: "pdf-escaneado-o-con-texto-como-saberlo", title: "PDF escaneado o PDF con texto: cómo saber cuál tienes y por qué importa" }],
+  "censurar-pdf": [{ slug: "como-enviar-documentos-personales-de-forma-segura", title: "Cómo enviar copias de tus documentos personales de forma segura" }],
+  "firmar-pdf": [{ slug: "firma-electronica-digital-y-escaneada-diferencias", title: "Firma escaneada, electrónica y digital: diferencias y cuándo usar cada una" }],
   "revisor": [{ slug: "como-subir-documentos-a-una-convocatoria-sin-que-los-rechacen", title: "Cómo subir documentos a una convocatoria sin que te los rechacen" }],
 };

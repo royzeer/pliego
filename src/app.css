@@ -399,3 +399,32 @@
   .share-nudge { right: 16px; left: 16px; bottom: 84px; width: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .share-nudge { animation: none; } }
+
+/* ---------- Texto propio de cada herramienta ---------- */
+.guide { align-items: start; }
+.guide-body { line-height: 1.65; }
+.guide-body h2 { margin-top: 22px; }
+.guide-body h2:first-child { margin-top: 0; }
+.guide-body h3 { font-size: 15px; margin: 16px 0 6px; }
+.guide-body p { color: var(--text-muted); margin-bottom: 10px; }
+.guide-body ul { margin: 0 0 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; color: var(--text-muted); }
+.guide-body a:not(.btn) { text-decoration: underline; }
+.side-note { gap: 10px; justify-content: center; min-height: 0; padding: 18px; }
+.side-note a { text-decoration: underline; }
+
+/* Páginas Acerca, Contacto, Privacidad y Términos */
+.doc section > h2:first-child { margin-top: 22px; }
+.doc > section:first-child > h2:first-child { margin-top: 0; }
+.doc section ul { color: var(--text-muted); padding-left: 22px; display: flex; flex-direction: column; gap: 6px; line-height: 1.6; margin-bottom: 10px; }
+
+/* Menú con nombres */
+.site-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.menu { display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px; }
+.menu a { padding: 8px 12px; border-radius: var(--radius-pill); color: var(--text-muted); white-space: nowrap; }
+.menu a:hover { color: var(--text); background: var(--surface-2); }
+.menu a.active { color: var(--text); background: var(--surface); }
+@media (max-width: 720px) {
+  .site-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .menu { margin: 0 -4px; gap: 2px; }
+  .menu a { padding: 6px 9px; font-size: 13px; }
+}

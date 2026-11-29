@@ -1,3 +1,5 @@
+import { PAIR_TEXT } from "./pairCopy.js";
+
 // Formatos del convertidor universal y qué conversiones existen entre ellos.
 // Se usa en la app y al generar las páginas para Google.
 
@@ -100,16 +102,22 @@ const NOTES_FROM = {
 export function pairCopy(from, to) {
   const A = FORMATS[from].name;
   const B = FORMATS[to].name;
+  const x = PAIR_TEXT[`${from}-${to}`] || {};
   return {
     title: `Convertir ${A} a ${B} gratis y sin límite`,
-    description: `Convierte ${A} a ${B} gratis, sin registro y sin límite de usos. El archivo se procesa en tu dispositivo y no se sube a internet.`,
+    description: x.why ? x.why.slice(0, 150).replace(/\s+\S*$/, "") + "…" : `Convierte ${A} a ${B} gratis, sin registro y sin límite de usos. El archivo se procesa en tu dispositivo y no se sube a internet.`,
     intro: `Sube tu archivo ${A} y descárgalo como ${B} en segundos. ${TARGET_NOTES[to]} ${NOTES_FROM[from]}`,
+    why: x.why || "",
+    uses: x.uses || [],
+    keep: x.keep || "",
+    tips: x.tips || [],
     steps: [
       `Sube tu archivo ${FORMATS[from].hint}.`,
       to === "imagen" ? "Elige si quieres las imágenes en JPG o en PNG." : `Revisa que arriba diga De ${A} a ${B}. Con el botón del medio puedes voltear la conversión.`,
       `Haz clic en Convertir a ${B} y descarga el resultado.`,
     ],
     faqs: [
+      ...(x.faq ? [x.faq] : []),
       [`¿Es gratis convertir ${A} a ${B}?`, "Sí. Puedes convertir las veces que quieras, sin registrarte y sin marcas de agua."],
       ["¿Mi archivo se sube a internet?", "No. La conversión se hace dentro de tu navegador; el archivo nunca sale de tu dispositivo."],
       [`¿Puedo convertir de ${B} a ${A}?`, canConvert(to, from) ? `Sí. Usa el botón de voltear que está entre los dos formatos y la página cambia a ${B} a ${A}.` : `Por ahora no convertimos de ${B} a ${A}, pero puedes elegir otro formato de destino en la barra de arriba.`],

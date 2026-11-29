@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Icon from "../components/Icon";
 import { TopBar } from "../components/Layout";
 import { AdSlot } from "../components/Parts";
-import { TRAMITES, TOOLS, getTool } from "../data/tools";
+import { TRAMITES, TRAMITE_TIPS, TOOLS, getTool } from "../data/tools";
 import { ToolTile } from "./Tools";
 
 export default function Tramites() {
@@ -36,12 +36,7 @@ export default function Tramites() {
       <section className="guide">
         <div className="card">
           <h2>Antes de subir un documento a cualquier plataforma</h2>
-          <ol>
-            <li>Revisa el peso máximo que pide la plataforma (casi siempre aparece junto al botón de subir).</li>
-            <li>Si te piden un solo archivo, une todo con el Paquete de documentos.</li>
-            <li>Pásalo por el Revisor: detecta contraseñas, páginas giradas y páginas en blanco.</li>
-            <li>Ponle un nombre claro, por ejemplo Apellido_Nombre_Documento.pdf.</li>
-          </ol>
+          <ol>{TRAMITE_TIPS.map((x) => <li key={x}>{x}</li>)}</ol>
           <p className="small faint" style={{ marginTop: 14 }}>Pliego no es una página oficial ni está vinculada a ninguna entidad del Estado. Verifica siempre los requisitos en la página de cada entidad.</p>
         </div>
         <AdSlot />

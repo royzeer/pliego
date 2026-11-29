@@ -9,6 +9,9 @@ import { SITE, PAGES, BRAND, SCREENSHOTS, SCREENSHOT_SIZE } from "../src/data/si
 import { ARTICLES } from "../src/data/articles/index.js";
 import { GUIDE_SLUGS, EXTRA_GUIDES } from "../src/data/guideSlugs.js";
 import { FORMATS, UNIVERSAL_PAIRS, pairCopy, pairSlug } from "../src/data/formats.js";
+import { LEGAL, splitLinks } from "../src/data/legal.js";
+import { INSTALL_GUIDES, INSTALL_WHY } from "../src/data/install.js";
+import { FREE_LIMITS, PRO_LIMITS, TRAMITES, TRAMITE_TIPS } from "../src/data/tools.js";
 
 // Comprueba que el mapa herramienta -> guía esté al día.
 for (const a of ARTICLES) {
@@ -28,8 +31,9 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const link = (href, text) => `<a href="${href}">${esc(text)}</a>`;
 const toolUrl = (t) => `/herramientas/${t.id}`;
 
-function head({ title, description, url, jsonld }) {
+function head({ title, description, url, jsonld, noindex }) {
   return [
+    noindex ? `<meta name="robots" content="noindex, follow" />` : "",
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
@@ -50,22 +54,21 @@ function head({ title, description, url, jsonld }) {
   ].join("\n    ");
 }
 
-function render(route, { title, description, body, jsonld }) {
+function render(route, { title, description, body, jsonld, noindex, file: outFile }) {
   const url = SITE.url + (route === "/" ? "/" : route);
   let html = template
     .replace(/<title>[\s\S]*?<\/title>/, "")
     .replace(/<meta name="description"[^>]*>/, "")
     .replace(/\s*<meta (property="og:|name="twitter:)[^>]*>/g, "")
-    .replace("</head>", `    ${head({ title, description, url, jsonld })}\n  </head>`)
+    .replace("</head>", `    ${head({ title, description, url, jsonld, noindex })}\n  </head>`)
     .replace('<div id="root"></div>', `<div id="root"><div class="seo-static">${body}</div></div>`);
-  const file = route === "/" ? path.join(DIST, "index.html") : path.join(DIST, `${route.slice(1)}.html`);
+  const file = outFile ? path.join(DIST, outFile) : route === "/" ? path.join(DIST, "index.html") : path.join(DIST, `${route.slice(1)}.html`);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, html);
   return url;
 }
 
 const img = (s, w = SCREENSHOT_SIZE.width, h = SCREENSHOT_SIZE.height) => `<img src="${s.src}" alt="${esc(s.alt)}" title="${esc(s.title)}" width="${w}" height="${h}" loading="lazy" />`;
-const gallery = (list) => `<h2>Así se ve Pliego</h2>${list.map((s) => `<figure>${img(s)}<figcaption>${esc(s.title)}</figcaption></figure>`).join("")}`;
 const imgUrl = (s) => ({ loc: SITE.url + s.src, title: s.title, caption: s.alt });
 const shareImg = { loc: SITE.url + BRAND.share.src, title: "Pliego herramientas PDF", caption: BRAND.share.alt };
 const logoImg = { loc: SITE.url + BRAND.logo, title: "Logo de Pliego", caption: "Logo de Pliego, herramientas PDF gratis" };
@@ -85,8 +88,39 @@ const ORG = {
 };
 
 const toolList = (tools) => `<ul>${tools.map((t) => `<li>${link(toolUrl(t), t.name)}: ${esc(t.desc)}</li>`).join("")}</ul>`;
-const nav = `<p>${link("/", "Inicio")} · ${link("/herramientas", "Herramientas")} · ${link("/tramites", "Trámites")} · ${link("/guias", "Guías")} · ${link("/planes", "Planes")}</p>`;
-const footer = `<p>${link("/acerca", "Acerca de")} · ${link("/contacto", "Contacto")} · ${link("/privacidad", "Privacidad")} · ${link("/terminos", "Términos")}</p>`;
+const nav = `<nav aria-label="Menú principal"><p>${link("/", "Inicio")} · ${link("/herramientas", "Herramientas")} · ${link("/tramites", "Trámites")} · ${link("/guias", "Guías")} · ${link("/planes", "Planes")} · ${link("/acerca", "Acerca de")} · ${link("/contacto", "Contacto")}</p></nav>`;
+const footer = `<footer><p>${link("/acerca", "Acerca de")} · ${link("/contacto", "Contacto")} · ${link("/privacidad", "Privacidad")} · ${link("/terminos", "Términos")} · ${link("/instalar", "Instalar app")}</p><p>Contacto: ${esc(SITE.email)}</p></footer>`;
+
+// Texto con enlaces [texto](url) a HTML
+const rich = (t) => splitLinks(t).map((x) => (x.href ? `<a href="${esc(x.href)}">${esc(x.text)}</a>` : esc(x.text))).join("");
+const legalBody = (id) => LEGAL[id].sections.map((sec) => [
+  `<h2>${esc(sec.h)}</h2>`,
+  (sec.p || []).map((x) => `<p>${rich(x)}</p>`).join(""),
+  sec.list ? `<ul>${sec.list.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : "",
+  sec.mail ? `<p><a href="mailto:${SITE.email}">Escribir a ${esc(SITE.email)}</a></p>` : "",
+  sec.gallery ? SCREENSHOTS.map((x) => `<figure>${img(x)}<figcaption>${esc(x.title)}</figcaption></figure>`).join("") : "",
+].join("")).join("");
+const LEGAL_IDS = { "/acerca": "acerca", "/contacto": "contacto", "/privacidad": "privacidad", "/terminos": "terminos" };
+const fmt = (x) => Number(x).toLocaleString("es-CO");
+const plansBody = [
+  "<h2>Gratis</h2><p>Todas las herramientas, con usos ilimitados. Muestra anuncios.</p>",
+  "<h2>Pro</h2><p>Pago único con Mercado Pago, sin renovación automática: $9.900 por 30 días o $99.000 por 365 días. Sin anuncios, archivos más grandes y firmas y clientes guardados. Si compras otro plan antes de que se venza, los días se suman.</p>",
+  "<h2>Comparación</h2><table><thead><tr><th>Función</th><th>Gratis</th><th>Pro</th></tr></thead><tbody>",
+  [
+    ["Usos", "Ilimitados", "Ilimitados"],
+    ["Peso por archivo", `${FREE_LIMITS.maxFileMB} MB`, `${PRO_LIMITS.maxFileMB} MB`],
+    ["Archivos por tarea", FREE_LIMITS.maxFilesPerTask, PRO_LIMITS.maxFilesPerTask],
+    ["OCR", `${FREE_LIMITS.ocrPages} páginas`, `${PRO_LIMITS.ocrPages} páginas`],
+    ["PDF a Word, Excel y PowerPoint", `${FREE_LIMITS.convertPages} páginas`, `${PRO_LIMITS.convertPages} páginas`],
+    ["PDF a Markdown", `${FREE_LIMITS.markdownPages} páginas`, `${fmt(PRO_LIMITS.markdownPages)} páginas`],
+    ["IA: resumir, traducir y preguntar", `${FREE_LIMITS.aiPages} páginas`, `${PRO_LIMITS.aiPages} páginas`],
+    ["Firmas y clientes guardados", "No", "Sí"],
+    ["Anuncios", "Sí", "No"],
+  ].map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join(""),
+  "</tbody></table>",
+  `<p>Para comprar necesitas una cuenta de Pliego. Pro queda ligado a esa cuenta y lo usas entrando con tu correo en tus dispositivos. Más detalles en los ${link("/terminos", "términos de uso")}.</p>`,
+].join("");
+const installBody = `<h2>Por qué instalarla</h2><p>${esc(INSTALL_WHY)}</p>` + Object.values(INSTALL_GUIDES).map((g) => `<h2>${esc(g.label)}</h2><ol>${g.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${g.note ? `<p>${esc(g.note)}</p>` : ""}`).join("");
 
 const urls = [];
 
@@ -98,7 +132,15 @@ for (const p of PAGES) {
       .map((c) => `<h2>${esc(c.name)}</h2>${toolList(TOOLS.filter((t) => t.cat === c.id))}`)
       .join("");
   }
-  if (p.path === "/tramites") extra = toolList(TOOLS.filter((t) => t.cat === "tramites"));
+  if (p.path === "/tramites") {
+    extra = [
+      `<h2>Rutas rápidas</h2><ul>${TRAMITES.map((x) => `<li>${link(`/herramientas/${x.tool}`, x.name)}: ${esc(x.desc)}</li>`).join("")}</ul>`,
+      `<h2>Herramientas para trámites</h2>${toolList(TOOLS.filter((t) => t.cat === "tramites"))}`,
+      `<h2>Antes de subir un documento a cualquier plataforma</h2><ol>${TRAMITE_TIPS.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`,
+      `<h2>Guías para trámites</h2><ul>${ARTICLES.filter((a) => TOOLS.find((t) => t.id === a.tool)?.cat === "tramites").map((a) => `<li>${link(`/guias/${a.slug}`, a.title)}</li>`).join("")}</ul>`,
+      "<p>Pliego no es una página oficial ni está vinculada a ninguna entidad del Estado. Verifica siempre los requisitos en la página de cada entidad.</p>",
+    ].join("");
+  }
   if (p.path === "/guias") {
     extra = CATEGORIES.filter((c) => c.id !== "todas")
       .map((c) => {
@@ -112,10 +154,10 @@ for (const p of PAGES) {
     extra = `<p>${img(BRAND.share, BRAND.share.width, BRAND.share.height)}</p>` + extra;
     images = [shareImg, logoImg, ...SCREENSHOTS.map(imgUrl)];
   }
-  if (p.path === "/acerca") {
-    extra = gallery(SCREENSHOTS);
-    images = SCREENSHOTS.map(imgUrl);
-  }
+  if (LEGAL_IDS[p.path]) extra = legalBody(LEGAL_IDS[p.path]);
+  if (p.path === "/acerca") images = SCREENSHOTS.map(imgUrl);
+  if (p.path === "/planes") extra = plansBody;
+  if (p.path === "/instalar") extra = installBody;
   const jsonld = p.path === "/"
     ? [
         ORG,
@@ -155,8 +197,14 @@ for (const t of TOOLS) {
     `<p>${esc(t.desc)}</p>`,
     shot ? `<p>${img(shot)}</p>` : "",
     t.status === "pronto" ? "<p>Esta herramienta llega pronto.</p>" : "",
+    `<h2>Qué hace ${esc(t.name)}</h2>`,
     g?.intro ? `<p>${esc(g.intro)}</p>` : "",
-    g?.steps ? `<h2>Cómo usar ${esc(t.name)}</h2><ol>${g.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : "",
+    (g?.about || []).map((x) => `<p>${esc(x)}</p>`).join(""),
+    g?.steps ? `<h2>Cómo usar ${esc(t.name)} paso a paso</h2><ol>${g.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : "",
+    g?.example ? `<h3>Un ejemplo</h3><p>${esc(g.example)}</p>` : "",
+    g?.when?.length ? `<h2>Cuándo conviene usarla</h2><ul>${g.when.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : "",
+    g?.tips?.length ? `<h2>Consejos</h2><ul>${g.tips.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : "",
+    g?.note ? `<h2>Qué tener en cuenta</h2><p>${esc(g.note)}</p>` : "",
     g?.faqs?.length ? `<h2>Preguntas frecuentes</h2>${g.faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}` : "",
     GUIDE_SLUGS[t.id] ? `<p>${link(`/guias/${GUIDE_SLUGS[t.id]}`, "Leer la guía completa")}</p>` : "",
     EXTRA_GUIDES[t.id] ? `<h2>Más guías</h2><ul>${EXTRA_GUIDES[t.id].map((x) => `<li>${link(`/guias/${x.slug}`, x.title)}</li>`).join("")}</ul>` : "",
@@ -197,8 +245,13 @@ for (const [from, to] of UNIVERSAL_PAIRS) {
   const body = [
     nav,
     `<h1>${esc(c.title)}</h1>`,
+    `<h2>Para qué sirve convertir ${esc(FORMATS[from].name)} a ${esc(FORMATS[to].name)}</h2>`,
+    c.why ? `<p>${esc(c.why)}</p>` : "",
     `<p>${esc(c.intro)}</p>`,
-    `<h2>Cómo convertir ${esc(FORMATS[from].name)} a ${esc(FORMATS[to].name)}</h2><ol>${c.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`,
+    c.uses.length ? `<h2>Cuándo te sirve</h2><ul>${c.uses.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "",
+    `<h2>Cómo convertir paso a paso</h2><ol>${c.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`,
+    c.keep ? `<h2>Qué se conserva</h2><p>${esc(c.keep)}</p>` : "",
+    c.tips.length ? `<h2>Consejos</h2><ul>${c.tips.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "",
     `<h2>Preguntas frecuentes</h2>${c.faqs.map(([q, r]) => `<h3>${esc(q)}</h3><p>${esc(r)}</p>`).join("")}`,
     `<h2>Otras conversiones</h2><ul>${others.map((x) => `<li>${pairLink(x)}</li>`).join("")}</ul>`,
     footer,
@@ -261,6 +314,27 @@ for (const a of ARTICLES) {
     });
   }
   urls.push({ url: render(route, { title: `${a.title} — ${SITE.name}`, description: a.description, body, jsonld }), priority: "0.7" });
+}
+
+// Página 404 de verdad (Cloudflare la sirve con estado 404 para cualquier ruta que no exista)
+render("/404", {
+  title: "Página no encontrada — Pliego",
+  description: "Esta página no existe o la movimos. Busca la herramienta que necesitas en la lista de herramientas de Pliego.",
+  noindex: true,
+  file: "404.html",
+  body: `${nav}<h1>Esta página no existe</h1><p>Puede que el enlace esté mal escrito o que la página haya cambiado de lugar.</p><p>${link("/", "Ir al inicio")} · ${link("/herramientas", "Ver todas las herramientas")} · ${link("/guias", "Ver las guías")}</p>${footer}`,
+});
+
+// Páginas de la app que no van en buscadores (cuenta, pagos, panel) pero sí deben existir
+const APP_PAGES = [
+  { route: "/cuenta", title: "Mi cuenta — Pliego", h1: "Mi cuenta", text: "Entra o crea tu cuenta de Pliego para usar Pliego Pro." },
+  { route: "/cuenta/restablecer", title: "Restablecer contraseña — Pliego", h1: "Restablecer contraseña", text: "Crea una contraseña nueva para tu cuenta de Pliego." },
+  { route: "/pro/activar", title: "Activar Pliego Pro — Pliego", h1: "Activar Pliego Pro", text: "Estamos revisando tu pago con Mercado Pago para activar Pliego Pro." },
+  { route: "/pro/admin", title: "Panel — Pliego", h1: "Panel", text: "Panel de administración de Pliego." },
+  { route: "/convertir", title: "Convertidor universal — Pliego", h1: "Convertidor universal", text: "El convertidor está en la herramienta Convertidor universal." },
+];
+for (const a of APP_PAGES) {
+  render(a.route, { title: a.title, description: a.text, noindex: true, body: `${nav}<h1>${esc(a.h1)}</h1><p>${esc(a.text)}</p>${footer}` });
 }
 
 // Sitemap y robots
