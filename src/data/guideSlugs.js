@@ -65,4 +65,6 @@ export const EXTRA_GUIDES = {
   "censurar-pdf": [{ slug: "como-enviar-documentos-personales-de-forma-segura", title: "Cómo enviar copias de tus documentos personales de forma segura" }],
   "firmar-pdf": [{ slug: "firma-electronica-digital-y-escaneada-diferencias", title: "Firma escaneada, electrónica y digital: diferencias y cuándo usar cada una" }],
   "revisor": [{ slug: "como-subir-documentos-a-una-convocatoria-sin-que-los-rechacen", title: "Cómo subir documentos a una convocatoria sin que te los rechacen" }],
+  "varias-por-hoja": [{ slug: "como-imprimir-la-novena-de-aguinaldos-en-pocas-hojas", title: "Cómo imprimir la novena de aguinaldos en pocas hojas" }],
+  "escanear-pdf": [{ slug: "como-escanear-el-diploma-y-el-acta-de-grado-de-bachiller", title: "Cómo escanear el diploma y el acta de grado de bachiller a PDF" }],
 };

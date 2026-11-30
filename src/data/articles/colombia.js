@@ -253,4 +253,132 @@ export default [
       ["¿Qué hago si al comprimir el PDF se ve borroso?", "Usa Comprimir a peso exacto: buscas el peso máximo que acepta la plataforma y Pliego deja la mejor calidad posible dentro de ese peso."],
     ],
   },
+  {
+    slug: "como-imprimir-la-novena-de-aguinaldos-en-pocas-hojas",
+    tool: "varias-por-hoja",
+    extra: true,
+    title: "Cómo imprimir la novena de aguinaldos en pocas hojas",
+    description: "Imprime la novena de aguinaldos con 2 o 4 páginas por hoja para gastar menos papel y tinta, y saca copias para toda la familia.",
+    intro: [
+      "La novena de aguinaldos se reza del 16 al 24 de diciembre. En 2026 empieza el miércoles 16 y termina el jueves 24, la noche de Navidad. En muchas casas se imprime una copia para cada persona, y ahí se van muchas hojas y mucha tinta.",
+      "Si ya tienes la novena en PDF, por ejemplo la que te compartió tu parroquia o tu familia por WhatsApp, puedes poner 2 o 4 páginas en cada hoja con Pliego. Así imprimes la mitad o la cuarta parte de las hojas, sin instalar nada.",
+    ],
+    when: [
+      "Vas a sacar copias de la novena para la familia, el conjunto o el colegio.",
+      "La novena en PDF tiene muchas páginas y quieres gastar menos papel.",
+      "Vas a imprimir en una papelería y quieres pagar menos copias.",
+      "Quieres un cuadernillo pequeño que los niños puedan sostener.",
+    ],
+    steps: [
+      "Descarga el PDF de la novena en tu celular o computador.",
+      "Abre Varias páginas por hoja en Pliego y sube el PDF.",
+      "En Páginas por hoja elige 2. Si la letra del PDF es grande, puedes probar con 4.",
+      "En Tamaño de hoja elige Carta, que es la hoja más común en Colombia.",
+      "Toca Crear hojas y descarga el PDF nuevo.",
+      "Imprime al 100 % o en tamaño real, no en Ajustar a la página, para que no se achique más.",
+    ],
+    sections: [
+      {
+        h: "¿Cuántas hojas me ahorro?",
+        p: [
+          "Con 2 páginas por hoja imprimes la mitad de las hojas. Con 4, la cuarta parte. Si además imprimes por las dos caras de la hoja, ahorras el doble.",
+          "Por ejemplo, una novena de 16 páginas queda en 8 hojas con 2 por hoja, o en 4 hojas con 4 por hoja. Si imprimes por ambas caras, quedan 4 o 2 hojas por copia.",
+        ],
+      },
+      {
+        h: "¿2 o 4 páginas por hoja?",
+        list: [
+          "2 por hoja es lo más cómodo para leer en voz alta. Las páginas quedan una al lado de la otra y la letra se ve casi igual.",
+          "4 por hoja ahorra más, pero la letra queda pequeña. Sirve si el PDF tiene letra grande o para quien lee con buena vista.",
+          "Para los abuelos o para leer con poca luz, mejor 2 por hoja.",
+        ],
+      },
+      {
+        h: "Un poco de historia",
+        p: [
+          "La novena la escribió en el siglo XVIII fray Fernando de Jesús Larrea, un sacerdote nacido en Quito, a pedido de una fundadora de colegio en Bogotá. Más tarde la madre María Ignacia le hizo cambios y le agregó los gozos, que son la parte que se canta.",
+          "Hoy se reza en casas, conjuntos, colegios y empresas de todo el país, y también en Ecuador, Venezuela y Perú.",
+        ],
+      },
+    ],
+    tips: [
+      "Si solo quieres las oraciones y no la portada o las páginas de publicidad, sácalas primero con Extraer páginas o Eliminar páginas.",
+      "Si el PDF es una foto o un escaneo torcido, gíralo primero con Rotar PDF.",
+      "Para un cuadernillo, dobla las hojas por la mitad y únelas con un gancho de cosedora en el lomo.",
+      "Tu archivo no se sube a ningún servidor. Todo pasa en tu navegador.",
+    ],
+    faqs: [
+      ["¿Pliego tiene el texto de la novena?", "No. Pliego no publica la novena. Tú subes el PDF que ya tienes y Pliego lo acomoda para imprimir."],
+      ["¿Funciona desde el celular?", "Sí. Abre pliego.lat en el navegador del celular, sube el PDF y descarga el resultado. Luego lo mandas a la papelería por WhatsApp o correo."],
+      ["¿Cuándo se reza la novena en 2026?", "Del miércoles 16 al jueves 24 de diciembre, un día de oración por cada noche."],
+      ["¿Cuesta algo?", "No. Varias páginas por hoja es gratis y no le pone marcas de agua a tu archivo."],
+    ],
+  },
+  {
+    slug: "como-escanear-el-diploma-y-el-acta-de-grado-de-bachiller",
+    tool: "escanear-pdf",
+    extra: true,
+    title: "Cómo escanear el diploma y el acta de grado de bachiller a PDF",
+    description: "Pasa a PDF el diploma o el acta de grado de bachiller con el celular, legible, a color y de menos de 2 MB, para subirlo a la universidad o al SENA.",
+    intro: [
+      "Cuando te gradúas de bachiller, casi todas las universidades te piden el diploma o el acta de grado en PDF para la matrícula. Si el archivo sale borroso, pesa mucho o no coincide con tu documento, te lo pueden devolver y pierdes tiempo.",
+      "En esta guía te explicamos cómo escanearlo con la cámara del celular usando Pliego, cómo dejarlo con el peso que piden y qué revisar antes de subirlo.",
+    ],
+    when: [
+      "Te acabas de graduar y te admitieron en una universidad o un instituto.",
+      "La universidad te pide el diploma o el acta de grado de bachiller en PDF.",
+      "No tienes escáner y quieres hacerlo con el celular.",
+      "El PDF que hiciste pesa más de lo que acepta la plataforma.",
+    ],
+    steps: [
+      "Pon el diploma o el acta sobre una mesa oscura, en un lugar con buena luz y sin sombras.",
+      "Abre Escanear a PDF en Pliego y toca el recuadro Toma fotos de tus hojas. En el celular se abre la cámara.",
+      "Toma la foto con el celular paralelo al papel, de modo que se vea el documento completo y derecho.",
+      "Si el acta tiene varias hojas, agrega una foto por hoja y revisa que queden en orden.",
+      "En Tamaño de hoja elige Carta y toca Crear PDF. Descarga el archivo.",
+      "Si pesa más de lo permitido, pásalo por Comprimir a peso exacto y elige 2 MB o el máximo que pida la plataforma.",
+    ],
+    sections: [
+      {
+        h: "Qué piden las universidades",
+        p: [
+          "Cada universidad tiene sus reglas, así que lee siempre el instructivo de admitidos. Dos ejemplos de 2026:",
+        ],
+        list: [
+          "La Universidad Nacional pide una copia digitalizada legible del acta de grado de bachiller en PDF, y que el nombre y el número de documento coincidan con tu documento de identidad.",
+          "La Universidad del Valle pide el diploma de bachiller o el acta de grado escaneado a color, en orientación vertical, en PDF y de máximo 2 MB.",
+        ],
+      },
+      {
+        h: "Diploma o acta de grado: ¿cuál subo?",
+        p: [
+          "El diploma es el cartón que te entregan en la ceremonia. El acta de grado es el documento donde el colegio deja constancia de que te graduaste, con número de acta, folio y firmas. Algunas universidades aceptan cualquiera de los dos y otras piden uno en especial, como el acta.",
+          "Si el instructivo dice diploma o acta, sube el que tengas más claro y completo. Si pide uno solo, sube ese.",
+        ],
+      },
+      {
+        h: "Antes de subirlo, revisa",
+        list: [
+          "Que se lean bien tu nombre, tu número de documento, las firmas y los sellos.",
+          "Que esté derecho y no de lado. Si quedó girado, arréglalo con Rotar PDF.",
+          "Que no se vean los bordes de la mesa ni tus dedos. Si sobra mucho borde, usa Recortar PDF.",
+          "Que esté a color si la universidad lo pide así.",
+          "Que no tenga contraseña y que pese menos del máximo. El Revisor antes de subir te dice ambas cosas.",
+        ],
+      },
+    ],
+    tips: [
+      "Si todavía no te entregan el diploma, pregunta en la universidad. Algunas dan un plazo para entregarlo después, con un formato de solicitud.",
+      "Guarda el PDF con un nombre claro, por ejemplo Acta_Grado_Bachiller_Perez_Juan.pdf.",
+      "Si la universidad pide todo en un solo archivo, únelos con Paquete de documentos.",
+      "No le pongas marcas de agua al diploma. Pliego tampoco le pone ninguna.",
+      "Las fotos no se suben a ningún servidor. El PDF se arma en tu celular.",
+    ],
+    faqs: [
+      ["¿Sirve una foto normal en vez de un escáner?", "Sí, si la foto se ve nítida, derecha y con buena luz. Pliego la convierte en un PDF del tamaño de una hoja carta o A4."],
+      ["¿Por qué me rechazan el diploma?", "Lo más común es que esté borroso, pese demasiado, esté girado o que el nombre no coincida con el documento de identidad. Revísalo antes con el Revisor antes de subir."],
+      ["¿Puedo comprimirlo sin que se vea mal?", "Sí. Con Comprimir a peso exacto eliges el peso máximo, por ejemplo 2 MB, y Pliego deja la mejor calidad posible dentro de ese peso."],
+      ["¿Cuánto cuesta?", "Nada. Escanear a PDF y Comprimir a peso exacto son gratis y sin marcas de agua."],
+    ],
+  },
 ];
