@@ -4,6 +4,17 @@ import "./index.css";
 import "./app.css";
 import App from "./App.jsx";
 
+// Después de publicar una versión nueva, los archivos de la anterior dejan de existir.
+// Si una página abierta intenta cargar uno de esos, se recarga una vez para traer lo nuevo.
+window.addEventListener("vite:preloadError", (event) => {
+  if (sessionStorage.getItem("pliego-recarga")) return;
+  event.preventDefault();
+  sessionStorage.setItem("pliego-recarga", "1");
+  window.location.reload();
+});
+// La página cargó bien: si vuelve a fallar en el futuro, se puede recargar otra vez.
+setTimeout(() => sessionStorage.removeItem("pliego-recarga"), 10000);
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />

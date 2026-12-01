@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="es">
   <head>
+    <script>
+      // Si un archivo de la versión anterior ya no existe (pasa justo después de publicar),
+      // recarga la página una vez para traer la versión nueva.
+      window.addEventListener("error", function (e) {
+        var t = e.target;
+        if (t && t.tagName === "SCRIPT" && /\/assets\//.test(t.src || "") && !sessionStorage.getItem("pliego-recarga")) {
+          sessionStorage.setItem("pliego-recarga", "1");
+          location.reload();
+        }
+      }, true);
+    </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
