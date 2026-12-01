@@ -1,10 +1,17 @@
-import * as pdfjs from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 
-pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+// pdf.js pesa ~770 KB: se descarga solo la primera vez que se abre un PDF,
+// no al entrar a la página de una herramienta.
+let pdfjsPromise;
+const loadPdfjs = () =>
+  (pdfjsPromise ||= import("pdfjs-dist").then((pdfjs) => {
+    pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
+    return pdfjs;
+  }));
 
 /** Abre un PDF con pdf.js (para ver, renderizar y leer texto). */
 export const openPdf = async (bytes, password) => {
+  const pdfjs = await loadPdfjs();
   const task = pdfjs.getDocument({ data: bytes.slice(0), password });
   return task.promise;
 };

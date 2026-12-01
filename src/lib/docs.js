@@ -1,6 +1,6 @@
 // Generadores de documentos colombianos: cuenta de cobro, derecho de petición
 // y reporte de liquidación. Todo se arma en el navegador con pdf-lib.
-import { PDFDocument, StandardFonts, rgb } from "@cantoo/pdf-lib";
+import { PDFDocument, StandardFonts, rgb, loadPdfLib } from "./pdflib";
 import { pdfBlob } from "./files.js";
 
 // Valores 2026 verificados (Decretos 1469 y 1470 de 2025).
@@ -117,6 +117,7 @@ const fileSafe = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "")
 
 // ---------------------------------------------------------------- Cuenta de cobro
 export async function cuentaDeCobro(d) {
+  await loadPdfLib();
   const valor = Number(String(d.valor).replace(/[^\d]/g, ""));
   if (!d.nombre || !d.cliente || !valor) throw new Error("Llena al menos tu nombre, a quién le cobras y el valor.");
   const w = await writer();
@@ -163,6 +164,7 @@ export async function cuentaDeCobro(d) {
 
 // ---------------------------------------------------------------- Derecho de petición
 export async function derechoDePeticion(d) {
+  await loadPdfLib();
   if (!d.nombre || !d.entidad || !d.peticiones) throw new Error("Llena al menos tu nombre, la entidad y lo que pides.");
   const w = await writer();
   w.text(`${d.ciudad || ""}${d.ciudad ? ", " : ""}${fechaLarga(d.fecha)}`);
@@ -244,6 +246,7 @@ export function calcLiquidacion({ salario, inicio, fin, auxilio, ultimoCesantias
 }
 
 export async function liquidacionPdf(input, res) {
+  await loadPdfLib();
   const w = await writer();
   w.text("Liquidación de prestaciones sociales (estimado)", { size: 15, b: true });
   w.text(`Generado en pliego.lat el ${fechaLarga()}`, { size: 9.5, color: rgb(0.4, 0.4, 0.4) });

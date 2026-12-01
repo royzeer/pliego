@@ -1,4 +1,4 @@
-import { PDFDocument, StandardFonts, rgb, degrees } from "@cantoo/pdf-lib";
+import { PDFDocument, StandardFonts, rgb, degrees, loadPdfLib } from "./pdflib";
 import { readBytes, formatSize, parseRanges, flatPages, zipBlob, pdfBlob, baseName, canvasToBlob, loadImage } from "./files";
 import { openPdf, renderPage, closePdf } from "./render";
 import { pagesError } from "./pro";
@@ -37,6 +37,7 @@ const badRanges = () => new Error("Revisa las páginas. Usa el formato 1-3, 5, 8
 
 // ---------------------------------------------------------------- Organizar
 export async function merge(files) {
+  await loadPdfLib();
   const out = await PDFDocument.create();
   for (const f of files) {
     const src = await load(f);
@@ -47,6 +48,7 @@ export async function merge(files) {
 }
 
 export async function split(file, { mode, ranges }) {
+  await loadPdfLib();
   const src = await load(file);
   const total = src.getPageCount();
   const groups = mode === "cada" ? src.getPageIndices().map((i) => [i]) : parseRanges(ranges, total);
@@ -63,6 +65,7 @@ export async function split(file, { mode, ranges }) {
 }
 
 export async function removePages(file, { pages }) {
+  await loadPdfLib();
   const src = await load(file);
   const total = src.getPageCount();
   const remove = flatPages(pages, total);
@@ -73,6 +76,7 @@ export async function removePages(file, { pages }) {
 }
 
 export async function extractPages(file, { pages, separate }) {
+  await loadPdfLib();
   const src = await load(file);
   const list = flatPages(pages, src.getPageCount());
   if (!list) throw badRanges();
@@ -82,6 +86,7 @@ export async function extractPages(file, { pages, separate }) {
 
 /** order: [{ index, rotation }] en el orden final. */
 export async function organize(file, { order }) {
+  await loadPdfLib();
   const src = await load(file);
   const out = await PDFDocument.create();
   const pages = await out.copyPages(src, order.map((o) => o.index));
@@ -94,6 +99,7 @@ export async function organize(file, { order }) {
 }
 
 export async function interleave(fileA, fileB, { reverseB }) {
+  await loadPdfLib();
   const a = await load(fileA);
   const b = await load(fileB);
   const out = await PDFDocument.create();
@@ -109,6 +115,7 @@ export async function interleave(fileA, fileB, { reverseB }) {
 }
 
 export async function nUp(file, { perSheet, paper }) {
+  await loadPdfLib();
   const src = await load(file);
   const out = await PDFDocument.create();
   let [W, H] = PAPER[paper] || PAPER.carta;
@@ -144,6 +151,7 @@ export async function nUp(file, { perSheet, paper }) {
 
 // ---------------------------------------------------------------- Editar
 export async function rotate(file, { angle, pages }) {
+  await loadPdfLib();
   const doc = await load(file);
   const total = doc.getPageCount();
   const list = pages?.trim() ? flatPages(pages, total) : doc.getPageIndices();
@@ -160,6 +168,7 @@ const textFits = (font, text) => {
 };
 
 export async function pageNumbers(file, { position, start, format }) {
+  await loadPdfLib();
   const doc = await load(file);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const pages = doc.getPages();
@@ -179,6 +188,7 @@ export async function pageNumbers(file, { position, start, format }) {
 }
 
 export async function watermark(file, { text, opacity, size }) {
+  await loadPdfLib();
   const doc = await load(file);
   const font = await doc.embedFont(StandardFonts.HelveticaBold);
   if (!textFits(font, text)) throw new Error("La marca de agua tiene caracteres no compatibles (por ejemplo emojis).");
@@ -195,6 +205,7 @@ export async function watermark(file, { text, opacity, size }) {
 }
 
 export async function crop(file, { top, right, bottom, left }) {
+  await loadPdfLib();
   const doc = await load(file);
   doc.getPages().forEach((p) => {
     const { x, y, width, height } = p.getMediaBox();
@@ -221,6 +232,7 @@ const imageToJpegBytes = async (source, maxSide = 2400, quality = 0.88) => {
 };
 
 export async function imagesToPdf(files, { paper, margin }) {
+  await loadPdfLib();
   const out = await PDFDocument.create();
   for (const f of files) {
     const img = await imageToJpegBytes(f);
@@ -242,6 +254,7 @@ export async function imagesToPdf(files, { paper, margin }) {
 }
 
 export async function pdfToImages(file, { format, dpi }, onProgress) {
+  await loadPdfLib();
   const doc = await openPdf(await readBytes(file));
   const scale = Number(dpi) / 72;
   const type = format === "png" ? "image/png" : "image/jpeg";
@@ -261,6 +274,7 @@ export async function pdfToImages(file, { format, dpi }, onProgress) {
 
 /** Cédula: las dos caras en una hoja, cada una a 85,6 × 54 mm (tamaño real). */
 export async function idCard(front, back, { paper, rotations = [0, 0] }) {
+  await loadPdfLib();
   const out = await PDFDocument.create();
   const [W, H] = PAPER[paper] || PAPER.carta;
   const page = out.addPage([W, H]);
@@ -327,6 +341,7 @@ const renderAll = async (doc, scale, onProgress) => {
 };
 
 export async function compress(file, { level }, onProgress) {
+  await loadPdfLib();
   const bytes = await readBytes(file);
   const preset = PRESETS[level] || PRESETS.media;
   const doc = await openPdf(bytes);
@@ -341,6 +356,7 @@ export async function compress(file, { level }, onProgress) {
 
 /** Busca la mejor calidad que quede por debajo del peso objetivo. */
 export async function compressToTarget(file, { targetMB }, onProgress) {
+  await loadPdfLib();
   const bytes = await readBytes(file);
   const target = Number(targetMB) * 1024 * 1024;
   if (bytes.length <= target) {
@@ -370,6 +386,7 @@ export async function compressToTarget(file, { targetMB }, onProgress) {
 }
 
 export async function stripMetadata(file) {
+  await loadPdfLib();
   const doc = await load(file);
   doc.setTitle(""); doc.setAuthor(""); doc.setSubject(""); doc.setKeywords([]);
   doc.setCreator(""); doc.setProducer("");
@@ -379,6 +396,7 @@ export async function stripMetadata(file) {
 }
 
 export async function repair(file, _opts, onProgress) {
+  await loadPdfLib();
   const bytes = await readBytes(file);
   try {
     const doc = await PDFDocument.load(bytes, { ignoreEncryption: true, throwOnInvalidObject: false, updateMetadata: false });
@@ -396,6 +414,7 @@ export async function repair(file, _opts, onProgress) {
 
 // ---------------------------------------------------------------- Seguridad
 export async function protect(file, { password }) {
+  await loadPdfLib();
   if (!password || password.length < 4) throw new Error("La contraseña debe tener al menos 4 caracteres.");
   const doc = await load(file);
   doc.encrypt({
@@ -407,6 +426,7 @@ export async function protect(file, { password }) {
 }
 
 export async function unlock(file, { password }) {
+  await loadPdfLib();
   const bytes = await readBytes(file);
   let doc;
   try {
@@ -441,6 +461,7 @@ const pageLines = async (doc, i) => {
 };
 
 export async function extractText(file, _opts, onProgress) {
+  await loadPdfLib();
   const doc = await openPdf(await readBytes(file));
   let out = "";
   for (let i = 1; i <= doc.numPages; i++) {
@@ -456,6 +477,7 @@ export async function extractText(file, _opts, onProgress) {
 }
 
 export async function toMarkdown(file, { maxPages }, onProgress) {
+  await loadPdfLib();
   const doc = await openPdf(await readBytes(file));
   if (doc.numPages > maxPages) {
     await closePdf(doc);
@@ -486,6 +508,7 @@ export async function toMarkdown(file, { maxPages }, onProgress) {
 
 // ---------------------------------------------------------------- Revisor
 export async function analyze(file, { maxMB }) {
+  await loadPdfLib();
   const bytes = await readBytes(file);
   const checks = [];
   const sizeMB = bytes.length / (1024 * 1024);

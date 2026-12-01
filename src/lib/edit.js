@@ -1,6 +1,6 @@
 // Operaciones de edición: poner texto, imágenes, firmas y rectángulos sobre páginas,
 // censurar de verdad, llenar formularios, encabezados y OCR.
-import { PDFDocument, StandardFonts, rgb, degrees, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup } from "@cantoo/pdf-lib";
+import { PDFDocument, StandardFonts, rgb, degrees, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup, loadPdfLib } from "./pdflib";
 import { readBytes, pdfBlob, baseName, canvasToBlob } from "./files";
 import { openPdf, renderPage, closePdf } from "./render";
 import { track } from "./metrics";
@@ -25,6 +25,7 @@ const load = async (file) => {
 
 /** Carga las páginas para el editor: imagen de vista previa y tamaño en puntos. */
 export async function loadPagesForEditor(file, width = 900, onProgress) {
+  await loadPdfLib();
   const doc = await openPdf(await readBytes(file));
   const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
@@ -58,6 +59,7 @@ const mapper = (page) => {
 
 /** items: [{ type: 'text'|'image'|'rect', page, x, y, w, h, text, size, color, src, fill }] */
 export async function applyOverlays(file, items, suffix = "editado") {
+  await loadPdfLib();
   const doc = await load(file);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const pages = doc.getPages();
@@ -102,6 +104,7 @@ export async function applyOverlays(file, items, suffix = "editado") {
  * "quemados", así el texto de debajo desaparece de verdad.
  */
 export async function redact(file, boxes, onProgress) {
+  await loadPdfLib();
   const bytes = await readBytes(file);
   const src = await load(file);
   const pdfjsDoc = await openPdf(bytes);
@@ -130,6 +133,7 @@ export async function redact(file, boxes, onProgress) {
 
 /** Busca un texto en el PDF y devuelve cuadros (en fracciones) para censurar. */
 export async function findTextBoxes(file, query) {
+  await loadPdfLib();
   const q = query.trim().toLowerCase();
   if (!q) return [];
   const doc = await openPdf(await readBytes(file));
@@ -175,6 +179,7 @@ const fieldType = (f) =>
           : f instanceof PDFRadioGroup ? "PDFRadioGroup" : "otro";
 
 export async function readForm(file) {
+  await loadPdfLib();
   const doc = await load(file);
   const form = doc.getForm();
   return form.getFields().map((f) => {
@@ -193,6 +198,7 @@ export async function readForm(file) {
 }
 
 export async function fillForm(file, values, { flatten }) {
+  await loadPdfLib();
   const doc = await load(file);
   const form = doc.getForm();
   for (const [name, value] of Object.entries(values)) {
@@ -211,6 +217,7 @@ export async function fillForm(file, values, { flatten }) {
 
 // ---------------------------------------------------------------- Encabezado y pie
 export async function headerFooter(file, { header, footer, align, size }) {
+  await loadPdfLib();
   const doc = await load(file);
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const pages = doc.getPages();
@@ -236,6 +243,7 @@ export async function headerFooter(file, { header, footer, align, size }) {
 
 // ---------------------------------------------------------------- OCR
 export async function ocr(file, { lang, maxPages, output }, onProgress) {
+  await loadPdfLib();
   const bytes = await readBytes(file);
   const pdfjsDoc = await openPdf(bytes);
   if (pdfjsDoc.numPages > maxPages) {
@@ -276,6 +284,7 @@ export async function ocr(file, { lang, maxPages, output }, onProgress) {
 
 // ---------------------------------------------------------------- Comparar
 export async function extractPagesText(file) {
+  await loadPdfLib();
   const doc = await openPdf(await readBytes(file));
   const pages = [];
   for (let i = 1; i <= doc.numPages; i++) {

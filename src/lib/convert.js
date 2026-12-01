@@ -1,6 +1,6 @@
 // Conversiones entre PDF y Office/HTML, todas dentro del navegador.
 // Las librerías pesadas se cargan solo cuando se usa la herramienta.
-import { PDFDocument } from "@cantoo/pdf-lib";
+import { PDFDocument, loadPdfLib } from "./pdflib";
 import { readBytes, pdfBlob, baseName, canvasToBlob } from "./files";
 import { openPdf, renderPage, closePdf } from "./render";
 import { PAPER } from "./pdf";
@@ -40,6 +40,7 @@ const groupLines = (items, tol = 3) => {
 
 // ---------------------------------------------------------------- PDF a Word
 export async function pdfToWord(file, { mode, maxPages }, onProgress) {
+  await loadPdfLib();
   const docx = await import("docx");
   const doc = await openPdf(await readBytes(file));
   await limitPages(doc, maxPages);
@@ -105,6 +106,7 @@ export async function pdfToWord(file, { mode, maxPages }, onProgress) {
 
 // ---------------------------------------------------------------- PDF a PowerPoint
 export async function pdfToPowerPoint(file, { maxPages }, onProgress) {
+  await loadPdfLib();
   const { default: PptxGenJS } = await import("pptxgenjs");
   const doc = await openPdf(await readBytes(file));
   await limitPages(doc, maxPages);
@@ -125,6 +127,7 @@ export async function pdfToPowerPoint(file, { maxPages }, onProgress) {
 
 // ---------------------------------------------------------------- PDF a Excel
 export async function pdfToExcel(file, { maxPages }, onProgress) {
+  await loadPdfLib();
   const XLSX = await import("xlsx");
   const doc = await openPdf(await readBytes(file));
   await limitPages(doc, maxPages);
@@ -184,6 +187,7 @@ const loadGs = () => {
 };
 
 export async function pdfToPdfA(file, { level }, onProgress) {
+  await loadPdfLib();
   onProgress?.(0, 0, "Cargando el convertidor (la primera vez tarda unos segundos)…");
   const gs = await loadGs();
   onProgress?.(0, 0, "Convirtiendo a PDF/A…");
@@ -240,6 +244,7 @@ const snap = async (el) => {
 };
 
 export async function wordToPdf(file, { paper }, onProgress) {
+  await loadPdfLib();
   const { renderAsync } = await import("docx-preview");
   onProgress?.(0, 0, "Leyendo el documento…");
   const box = offscreen(820);
@@ -258,6 +263,7 @@ export async function wordToPdf(file, { paper }, onProgress) {
 }
 
 export async function excelToPdf(file, { paper, orientation }, onProgress) {
+  await loadPdfLib();
   const XLSX = await import("xlsx");
   const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
   const canvases = [];
@@ -322,8 +328,9 @@ const hex = (h) => {
 };
 
 export async function powerpointToPdf(file, _opts, onProgress) {
+  await loadPdfLib();
   const { default: JSZip } = await import("jszip");
-  const { rgb, StandardFonts } = await import("@cantoo/pdf-lib");
+  const { rgb, StandardFonts } = await loadPdfLib();
   onProgress?.(0, 0, "Leyendo la presentación…");
   let zip;
   try { zip = await JSZip.loadAsync(await file.arrayBuffer()); } catch { throw new Error("No pudimos leer esta presentación. Revisa que sea un archivo .pptx."); }
@@ -472,6 +479,7 @@ export async function powerpointToPdf(file, _opts, onProgress) {
 }
 
 export async function htmlToPdf(file, { html, paper }, onProgress) {
+  await loadPdfLib();
   const source = file ? await file.text() : html;
   if (!source?.trim()) throw new Error("Sube un archivo .html o pega el código HTML.");
   onProgress?.(0, 0, "Dibujando la página…");
