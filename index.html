@@ -35,5 +35,17 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Si justo se publicó una versión nueva y los estilos no cargaron, recarga una vez.
+      window.addEventListener("load", function () {
+        try {
+          var ok = getComputedStyle(document.documentElement).getPropertyValue("--border").trim();
+          if (ok) { sessionStorage.removeItem("pliego-estilos"); return; }
+          if (sessionStorage.getItem("pliego-estilos")) return;
+          sessionStorage.setItem("pliego-estilos", "1");
+          location.reload();
+        } catch (e) {}
+      });
+    </script>
   </body>
 </html>
