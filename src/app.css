@@ -428,3 +428,40 @@
   .menu { margin: 0 -4px; gap: 2px; }
   .menu a { padding: 6px 9px; font-size: 13px; }
 }
+
+/* ---------- Editar texto de PDF ---------- */
+.te-toolbar { position: sticky; top: 8px; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.te-toolbar .te-add { display: inline-flex; align-items: center; gap: 6px; height: 36px; }
+.te-font { height: 36px; width: auto; max-width: 210px; padding: 0 10px; font-size: 14px; }
+.te-group, .te-size { display: flex; align-items: center; gap: 2px; background: var(--surface-2); border-radius: var(--radius-sm); padding: 2px; }
+.te-btn { min-width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--text-muted); display: grid; place-items: center; cursor: pointer; font-size: 18px; }
+.te-btn:hover:not(:disabled) { color: var(--text); background: var(--surface); }
+.te-btn.on { background: var(--invert-bg); color: var(--invert-text); }
+.te-btn:disabled { opacity: .35; cursor: default; }
+.te-size-input { width: 52px; height: 32px; border: 0; background: transparent; color: var(--text); text-align: center; font: inherit; font-size: 14px; outline: none; -moz-appearance: textfield; }
+.te-size-input::-webkit-inner-spin-button, .te-size-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.te-colors { gap: 5px; padding: 5px 7px; }
+.te-swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border-strong); cursor: pointer; padding: 0; position: relative; overflow: hidden; }
+.te-swatch.on { outline: 2px solid var(--text); outline-offset: 1px; }
+.te-picker { background-image: conic-gradient(red, yellow, lime, aqua, blue, magenta, red) !important; }
+.te-picker input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.te-warn { flex-basis: 100%; color: var(--error); }
+.te-page { position: relative; width: 100%; max-width: 900px; margin: 0 auto; container-type: inline-size; background: #fff; border-radius: 6px; overflow: hidden; user-select: none; }
+.te-page.adding { cursor: crosshair; }
+.te-img { width: 100%; height: 100%; display: block; }
+.te-block { position: absolute; cursor: text; border-radius: 2px; transition: background .12s, outline-color .12s; outline: 1px solid transparent; }
+.te-show .te-block { outline-color: rgba(59,130,246,.28); }
+.te-block:hover { background: rgba(59,130,246,.14); outline-color: rgba(59,130,246,.75); }
+.te-page.adding .te-block { pointer-events: none; }
+.te-cover { position: absolute; pointer-events: none; }
+.te-item { position: absolute; outline: 1px dashed rgba(59,130,246,.45); }
+.te-item.selected { outline: 1.5px solid #3b82f6; }
+.te-text { display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; outline: none; background: transparent; resize: none; overflow: hidden; white-space: pre; line-height: 1.2; font-weight: normal; font-style: normal; caret-color: #3b82f6; user-select: text; }
+.te-move, .te-del { position: absolute; top: -26px; width: 22px; height: 22px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; color: #fff; touch-action: none; }
+.te-move { left: -2px; background: #3b82f6; cursor: move; }
+.te-del { right: -2px; background: #111; }
+.te-tips { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 640px) {
+  .te-toolbar { position: static; padding: 8px; gap: 6px; }
+  .te-font { max-width: 150px; }
+}

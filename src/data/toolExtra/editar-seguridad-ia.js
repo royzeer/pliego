@@ -85,6 +85,32 @@ export default {
       ["¿Lo recortado se borra del archivo?", "No necesariamente. Si necesitas que un dato desaparezca de verdad, usa Censurar PDF."],
     ],
   },
+  "editar-texto-pdf": {
+    about: [
+      "Editar texto de PDF te deja corregir lo que ya está escrito en el documento, no solo poner cosas encima. Al subir el archivo, Pliego lee cada renglón y lo marca en la página. Haces clic sobre el que quieres cambiar, el texto se vuelve editable en el mismo lugar y escribes la corrección: un nombre mal escrito, una fecha, un valor, una dirección o un número de cédula.",
+      "Pliego intenta reconocer la letra original y te propone la más parecida entre 12 opciones: Arimo (igual de ancha que Arial), Carlito (igual de ancha que Calibri, la letra de Word), Tinos (igual de ancha que Times New Roman), Cousine (tipo Courier), Roboto, Open Sans, Lato, Montserrat, Poppins, Merriweather, Playfair Display y Dancing Script para un toque a mano. También toma el color del texto y el tamaño, así la corrección se ve como parte del documento.",
+      "La diferencia con otros editores es lo que pasa al guardar: las letras que cambiaste se borran de verdad dentro del archivo, en vez de quedar tapadas con un recuadro blanco. Si el texto estaba sobre un fondo de color, el fondo se conserva. Y todo se hace en tu navegador: el PDF no se sube a ningún servidor y el resultado no lleva marcas de agua.",
+    ],
+    when: [
+      "Te equivocaste en un dato de una cuenta de cobro, una cotización o una carta que ya tienes en PDF.",
+      "Perdiste el archivo de Word y solo te quedó el PDF.",
+      "Debes actualizar la fecha o el valor de un documento que usas cada mes.",
+      "Quieres cambiar el nombre del cliente en una propuesta sin volver a diseñarla.",
+      "Necesitas agregar un renglón de texto con la misma letra del documento.",
+    ],
+    tips: [
+      "Activa Resaltar los textos para ver de un vistazo qué se puede editar.",
+      "Si el texto nuevo es más largo que el original, baja un poco el tamaño o pásalo a dos renglones con Enter.",
+      "Para mover un texto, arrastra el botón azul de flechas que aparece arriba a la izquierda.",
+      "Si te equivocas, usa Deshacer o Ctrl+Z, o la X del texto para volver al original.",
+      "Si el PDF es escaneado, primero pásalo por OCR PDF; una foto de una hoja no tiene texto que se pueda editar.",
+    ],
+    faqs: [
+      ["¿Qué pasa si la letra no queda idéntica?", "Pliego elige la más parecida. Si el PDF usa una letra especial, prueba las 12 opciones de la lista; Carlito y Arimo coinciden en ancho con Calibri y Arial, las más comunes en documentos de Word."],
+      ["¿Puedo editar un PDF escaneado?", "Un escaneo es una imagen, así que no tiene texto para editar. Pásalo por OCR PDF o agrega texto nuevo encima."],
+      ["¿Tiene límite?", `El plan gratis edita PDF de hasta 100 MB y 50 páginas, sin límite de usos. Pliego Pro permite hasta 500 MB y 500 páginas.`],
+    ],
+  },
   "editar-pdf": {
     about: [
       "Editar PDF te deja poner elementos nuevos sobre cualquier página: textos con el tamaño y el color que elijas, imágenes como un logo o un sello, y recuadros de color para tapar algo. Haces clic en la página, agregas el elemento, lo arrastras a su lugar y ajustas su tamaño.",
@@ -97,7 +123,7 @@ export default {
       "Debes poner una nota o una aclaración sobre una página.",
     ],
     tips: [
-      "Para cambiar un texto, tápalo con un recuadro blanco y escribe encima el nuevo.",
+      "Para cambiar un texto que ya trae el PDF, usa Editar texto de PDF: lo corriges ahí mismo y el texto viejo se borra de verdad.",
       "Haz zoom en la página para ubicar los elementos con precisión.",
       "Si el PDF sí tiene campos, Formularios PDF es más rápido y queda más limpio.",
       "Un recuadro tapa visualmente, pero el texto de abajo sigue en el archivo. Para datos sensibles usa Censurar PDF.",

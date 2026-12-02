@@ -22,7 +22,7 @@ export const BRAND = {
 
 export const SCREENSHOTS = [
   { src: "/imagenes/pliego-herramientas-pdf-inicio.jpg", title: "Inicio de Pliego", alt: "Pliego herramientas PDF: pantalla de inicio de la app en el celular", tool: null },
-  { src: "/imagenes/pliego-herramientas-pdf-lista.jpg", title: "Las 47 herramientas PDF", alt: "Pliego herramientas PDF: lista de herramientas para trámites, unir, comprimir y convertir", tool: null },
+  { src: "/imagenes/pliego-herramientas-pdf-lista.jpg", title: "Las 48 herramientas PDF", alt: "Pliego herramientas PDF: lista de herramientas para trámites, unir, comprimir y convertir", tool: null },
   { src: "/imagenes/pliego-unir-pdf.jpg", title: "Unir PDF", alt: "Pliego herramientas PDF: unir varios PDF en uno gratis", tool: "unir-pdf" },
   { src: "/imagenes/pliego-comprimir-pdf-peso-exacto.jpg", title: "Comprimir PDF a peso exacto", alt: "Pliego herramientas PDF: comprimir un PDF a 1 MB o 2 MB exactos", tool: "comprimir-a-peso" },
   { src: "/imagenes/pliego-cedula-ambas-caras-pdf.jpg", title: "Cédula por ambas caras", alt: "Pliego herramientas PDF: cédula por ambas caras en una sola hoja", tool: "cedula-ambas-caras" },

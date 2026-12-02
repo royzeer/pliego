@@ -7,12 +7,13 @@ import { getTool } from "../data/tools";
 import { REGISTRY } from "../tools/registry";
 import { CUSTOM as BASE_CUSTOM } from "../tools/CustomTools";
 import { EDIT_TOOLS } from "../tools/EditTools";
+import TextEditTool from "../tools/TextEditTool";
 import { DOC_TOOLS } from "../tools/DocTools";
 import { AI_TOOLS } from "../tools/AiTools";
 import { UniversalCatalogTool, FormatBar } from "../tools/Universal";
 import { TOOL_PAIR } from "../data/formats";
 
-const CUSTOM = { ...BASE_CUSTOM, ...EDIT_TOOLS, ...DOC_TOOLS, ...AI_TOOLS, convertidor: UniversalCatalogTool };
+const CUSTOM = { ...BASE_CUSTOM, ...EDIT_TOOLS, "editar-texto-pdf": TextEditTool, ...DOC_TOOLS, ...AI_TOOLS, convertidor: UniversalCatalogTool };
 import GenericTool from "../tools/GenericTool";
 import NotFound from "./NotFound";
 

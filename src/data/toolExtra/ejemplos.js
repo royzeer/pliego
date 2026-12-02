@@ -144,9 +144,13 @@ export default {
     example: "Lina escaneó unas guías con la tapa del escáner abierta y quedó un borde negro de casi un centímetro en todas las páginas. Recorta 8 milímetros en cada lado y el documento queda limpio, como si lo hubiera escaneado bien desde el principio.",
     faqs: [["¿Se puede deshacer el recorte?", "El archivo original no cambia. Si cortaste de más, vuelve a recortar desde el original con menos milímetros."]],
   },
+  "editar-texto-pdf": {
+    example: "Camila envió una cuenta de cobro en PDF y el contador le dijo que el número de la cuenta bancaria tenía un dígito mal. Ya no tenía el archivo de Word. Abre Editar texto de PDF, hace clic sobre el número, corrige el dígito y Pliego mantiene la misma letra y el mismo color. Guarda y la reenvía en un minuto.",
+    faqs: [["¿Funciona en el celular?", "Sí. Toca el texto, se abre el teclado y escribes. En el computador es más cómodo para documentos largos."]],
+  },
   "editar-pdf": {
     example: "Mauricio debe llenar un formato de solicitud que su empresa le mandó en PDF, pero no tiene campos. Abre Editar PDF, hace clic sobre cada línea, escribe su nombre, la fecha y el motivo, y agrega el logo de su empresa en la esquina. Guarda y envía sin imprimir.",
-    faqs: [["¿Puedo cambiar el tipo de letra?", "Puedes cambiar el tamaño y el color del texto que agregas para que combine con el documento."], ["¿Puedo editar en el celular?", "Sí, aunque en el computador es más cómodo ubicar los elementos con precisión."]],
+    faqs: [["¿Puedo cambiar el tipo de letra?", "Aquí puedes cambiar el tamaño y el color. Si quieres elegir entre 12 letras, negrita o cursiva, usa Editar texto de PDF."], ["¿Puedo editar en el celular?", "Sí, aunque en el computador es más cómodo ubicar los elementos con precisión."]],
   },
   "formularios-pdf": {
     example: "Rosa descargó el formulario de solicitud de su fondo de pensiones. Tiene cuarenta campos y en el celular era imposible tocar cada cuadro. En Formularios PDF los ve en una lista, los llena uno por uno, marca Aplanar y envía el formulario completo.",

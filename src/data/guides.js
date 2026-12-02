@@ -149,10 +149,15 @@ const BASE = {
     steps: ["Sube el PDF que vas a firmar.", "Haz clic en la página donde va la firma.", "Dibuja, escribe o sube la foto de tu firma y dale Poner firma en la página.", "Arrástrala a su lugar y ajusta el tamaño con el punto azul.", "Si quieres, agrega la fecha de hoy y guarda el PDF."],
     faqs: [["¿Esta firma tiene validez legal?", "Es una firma escaneada o electrónica simple, válida para la mayoría de documentos del día a día. Algunos trámites exigen firma digital certificada; revisa qué pide la entidad."], ["¿Se guarda mi firma?", "No. Se crea en tu navegador y desaparece al cerrar la página."]],
   },
+  "editar-texto-pdf": {
+    intro: "Cambia el texto que ya trae un PDF sin pasarlo a Word: haces clic sobre una palabra o un renglón, escribes encima y listo. También puedes agregar texto nuevo y elegir entre 12 tipos de letra, el tamaño, el color, negrita, cursiva, subrayado y alineación.",
+    steps: ["Sube tu PDF.", "Haz clic sobre el texto que quieres cambiar y escribe el nuevo.", "Usa la barra de arriba para cambiar letra, tamaño, color, negrita, cursiva o alineación.", "Con Agregar texto toca la página donde quieres un texto nuevo.", "Haz clic en Guardar PDF y descarga el archivo."],
+    faqs: [["¿El texto viejo queda escondido debajo?", "No. Pliego borra de verdad las letras que cambiaste dentro del archivo y pone el texto nuevo en su lugar, así nadie puede copiar ni buscar el texto anterior."]],
+  },
   "editar-pdf": {
     intro: "Escribe sobre un PDF, agrega imágenes o logos, y tapa con un recuadro lo que no quieres que se vea. Ideal para llenar formatos que no tienen campos, corregir un dato o agregar una nota.",
     steps: ["Sube tu PDF.", "Haz clic en la página que quieres editar.", "Agrega un texto, una imagen o un recuadro.", "Muévelos, cambia su tamaño y color, y guarda."],
-    faqs: [["¿Puedo cambiar el texto que ya trae el PDF?", "Puedes taparlo con un recuadro blanco y escribir encima el texto nuevo."]],
+    faqs: [["¿Puedo cambiar el texto que ya trae el PDF?", "Sí, con Editar texto de PDF: haces clic sobre el texto y lo cambias ahí mismo, con la letra, el tamaño y el color que quieras."]],
   },
   "formularios-pdf": {
     intro: "Llena formularios PDF que traen campos (cuadros de texto, casillas y listas) sin necesidad de programas instalados. Pliego detecta los campos y te los muestra en una lista para que los completes.",

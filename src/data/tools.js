@@ -58,6 +58,7 @@ export const TOOLS = [
   { id: "extraer-texto", name: "Extraer texto", desc: "Todo el texto del PDF en un .txt.", cat: "convertir-desde", icon: "IconFileText", status: "listo", engine: "navegador", exclusive: true },
 
   // ---------- Editar ----------
+  { id: "editar-texto-pdf", name: "Editar texto de PDF", desc: "Haz clic en el texto y cámbialo ahí mismo, con 12 letras.", cat: "editar", icon: "IconTypography", status: "listo", engine: "navegador" },
   { id: "rotar-pdf", name: "Rotar PDF", desc: "Gira todas o algunas páginas.", cat: "editar", icon: "IconRotateClockwise", status: "listo", engine: "navegador" },
   { id: "numeros-de-pagina", name: "Números de página", desc: "Numera con la posición que quieras.", cat: "editar", icon: "IconNumbers", status: "listo", engine: "navegador" },
   { id: "marca-de-agua", name: "Marca de agua", desc: "Texto encima de cada página.", cat: "editar", icon: "IconDroplet", status: "listo", engine: "navegador" },
