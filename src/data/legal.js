@@ -53,7 +53,7 @@ export const LEGAL = {
       { h: "Así se ve Pliego", gallery: true },
       {
         h: "Quién lo hace",
-        p: [`Pliego lo crea ${SITE.owner}, desarrollador web en ${SITE.city}. Si tienes una idea de herramienta o encontraste un error, [escríbenos](/contacto). También puedes seguir a Pliego en [Instagram](${BRAND.instagram}).`],
+        p: [`Pliego lo crea y lo mantiene ${SITE.owner}, estudiante de Análisis y Desarrollo de Software. Si tienes una idea de herramienta o encontraste un error, [escríbenos](/contacto). También puedes seguir a Pliego en [Instagram](${BRAND.instagram}).`],
       },
       {
         h: "Aviso",

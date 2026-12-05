@@ -4,6 +4,7 @@ import Icon from "../components/Icon";
 import { TopBar } from "../components/Layout";
 import { CATEGORIES, getTool } from "../data/tools";
 import { ARTICLES, getArticle } from "../data/articles";
+import { SITE } from "../data/site";
 import NotFound from "./NotFound";
 
 const UPDATED = "noviembre de 2026";
@@ -67,7 +68,7 @@ export function GuiaPage() {
     <>
       <div className="tool-header">
         <Link to="/guias" className="icon-btn" aria-label="Volver a guías"><Icon name="IconArrowLeft" size={18} /></Link>
-        <TopBar title={a.title} subtitle={`Guía actualizada en ${UPDATED}`} />
+        <TopBar title={a.title} subtitle={`Por ${SITE.owner} · Guía actualizada en ${UPDATED}`} />
       </div>
       <article className="card doc guide-article">
         {a.intro.map((p) => <p key={p}>{p}</p>)}
