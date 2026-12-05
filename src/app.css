@@ -297,7 +297,17 @@
 .shots figure { margin: 0; }
 .shots img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--border, rgba(127,127,127,.25)); }
 .shots figcaption { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
-.seo-static { padding: 24px; color: #f4f4f2; font-family: Urbanist, system-ui, sans-serif; }
+/* Texto que lee Google antes de que cargue la app. Las personas no lo ven como una "página de libro":
+   se oculta mientras React carga y se muestra un indicador. Si la app tarda más de 4 s o falla, se muestra el texto. */
+.seo-static { padding: 24px; color: #f4f4f2; font-family: Urbanist, system-ui, sans-serif; opacity: 0; animation: seo-show 0s linear 4s forwards; }
+@keyframes seo-show { to { opacity: 1; } }
+#root:has(> .seo-static)::after {
+  content: ""; position: fixed; top: 50%; left: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  border: 3px solid var(--border-strong, #3a3a3e); border-top-color: var(--text-muted, #a0a0a5); border-radius: 50%;
+  animation: seo-spin .8s linear infinite, seo-hide 0s linear 4s forwards;
+}
+@keyframes seo-spin { to { transform: rotate(360deg); } }
+@keyframes seo-hide { to { opacity: 0; } }
 
 /* ---------- Instalar app ---------- */
 .install-banner {
