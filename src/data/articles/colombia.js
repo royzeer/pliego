@@ -381,4 +381,136 @@ export default [
       ["¿Cuánto cuesta?", "Nada. Escanear a PDF y Comprimir a peso exacto son gratis y sin marcas de agua."],
     ],
   },
+  {
+    slug: "vacaciones-colectivas-de-fin-de-ano-como-funcionan",
+    tool: "liquidacion",
+    extra: true,
+    title: "Vacaciones colectivas de fin de año: cómo funcionan y cuántos días te quedan",
+    description: "Qué dice la ley de las vacaciones colectivas de diciembre, qué pasa si no has cumplido el año y cómo calcular los días que te quedan.",
+    intro: [
+      "En diciembre muchas empresas cierran y mandan a todos sus trabajadores a vacaciones al mismo tiempo. Eso se llama vacaciones colectivas. Es legal, pero tiene reglas que conviene conocer, sobre todo si entraste hace poco y todavía no cumples un año.",
+      "En esta guía te explicamos qué dice el Código Sustantivo del Trabajo, cómo te las deben pagar y cómo usar la Calculadora de liquidación de Pliego para saber cuántos días de vacaciones te quedan después.",
+    ],
+    when: [
+      "Tu empresa anunció que cierra en diciembre y todos salen a vacaciones.",
+      "Entraste a trabajar este año y te mandan a vacaciones sin haber cumplido el año.",
+      "Quieres saber cuántos días de vacaciones te quedan después del cierre.",
+      "Piensas renunciar y quieres saber si te pueden descontar esos días.",
+    ],
+    steps: [
+      "Revisa el aviso de la empresa. Debe decir la fecha en que empiezan las vacaciones y te lo deben dar con 15 días de anticipación.",
+      "Cuenta los días hábiles de descanso. Los domingos y festivos no se cuentan. Los sábados solo se cuentan si en tu trabajo el sábado es día laboral.",
+      "Abre la Calculadora de liquidación de Pliego. Escribe tu salario mensual, tu Fecha de inicio en la empresa y como Fecha de terminación el día de hoy.",
+      "En Días de vacaciones ya disfrutados escribe todos los días que has tomado, incluidos los de las vacaciones colectivas.",
+      "Mira la línea Vacaciones no disfrutadas. Ahí ves cuántos días te quedan y cuánto valen en dinero. Si quieres guardarlo, toca Descargar en PDF.",
+    ],
+    sections: [
+      {
+        h: "Lo que dice la ley",
+        list: [
+          "Por cada año trabajado tienes derecho a 15 días hábiles consecutivos de vacaciones pagadas (artículo 186 del Código Sustantivo del Trabajo).",
+          "El empleador escoge la fecha, pero debe avisarte con 15 días de anticipación (artículo 187).",
+          "Te las pagan con el salario ordinario que tengas el día en que empiezan. No se suman las horas extra ni el auxilio de transporte. Si tu salario es variable, se usa el promedio del último año (artículo 192).",
+          "Cada año debes disfrutar por lo menos 6 días hábiles seguidos. El resto se puede acumular hasta por dos años (artículo 190).",
+        ],
+      },
+      {
+        h: "¿Y si no he cumplido el año?",
+        p: [
+          "Cuando la empresa decide salir a vacaciones colectivas, a quienes no han cumplido el año se les dan vacaciones anticipadas. Es decir, descansan días que todavía no han ganado, y esos días se descuentan de las vacaciones que vayan ganando después.",
+          "Según la Corte Suprema de Justicia y conceptos del Ministerio del Trabajo, si renuncias o te terminan el contrato antes de completar el año, la empresa no te puede pedir que devuelvas ese dinero ni descontarlo de la liquidación, porque fue ella la que decidió darte las vacaciones antes de tiempo.",
+          "Cuando cumplas el año, esos días ya cuentan como disfrutados. No los puedes pedir otra vez.",
+        ],
+      },
+      {
+        h: "Un ejemplo con salario mínimo",
+        p: [
+          "Con el salario mínimo de 2026 ($1.750.905), un día de vacaciones vale $1.750.905 ÷ 30 = $58.363,50. Quince días valen $875.452,50.",
+          "Mientras estás de vacaciones te siguen pagando tu salario. No es un pago adicional: es tu sueldo de esos días, aunque no trabajes.",
+          "Si te vas de la empresa con días pendientes, te los deben pagar en dinero en la liquidación. Esa es la línea Vacaciones no disfrutadas de la calculadora.",
+        ],
+      },
+    ],
+    tips: [
+      "Pide por escrito el aviso de las vacaciones colectivas y guárdalo. Si hay un error en tu saldo, es tu prueba.",
+      "Revisa tu desprendible de pago de diciembre. Debe decir cuántos días de vacaciones te pagaron.",
+      "El auxilio de transporte no se suma para vacaciones, aunque ganes el mínimo. La calculadora ya lo tiene en cuenta.",
+      "Las vacaciones colectivas no reemplazan la prima de diciembre. La prima se paga aparte, a más tardar el 20 de diciembre.",
+      "El resultado de la calculadora es un estimado de referencia. Si tu caso es especial, consulta con un abogado laboral o con el Ministerio del Trabajo.",
+    ],
+    faqs: [
+      ["¿La empresa me puede obligar a salir a vacaciones colectivas?", "Sí. La ley le permite al empleador escoger la fecha de las vacaciones, siempre que te avise con 15 días de anticipación y te las pague."],
+      ["¿Los festivos de diciembre cuentan como días de vacaciones?", "No. Los domingos y festivos no gastan días de vacaciones. Por eso 15 días hábiles casi siempre son más de dos semanas de calendario."],
+      ["¿Me pueden pagar las vacaciones en dinero en vez de descansar?", "Solo hasta la mitad, si tú lo pides por escrito y el empleador acepta (artículo 189). La otra mitad tienes que descansarla."],
+      ["¿Cuánto cuesta usar la calculadora?", "Nada. La Calculadora de liquidación de Pliego es gratis y funciona en tu celular o computador."],
+    ],
+  },
+  {
+    slug: "matricula-colegio-publico-2027-documentos-en-pdf",
+    tool: "paquete-documentos",
+    extra: true,
+    title: "Matrícula 2027 en colegio público: documentos y cómo enviarlos en un solo PDF",
+    description: "Qué documentos suelen pedir para la matrícula 2027 en colegios públicos y cómo juntarlos en un solo PDF ordenado desde el celular.",
+    intro: [
+      "Diciembre y enero son meses de matrícula. Los colegios públicos piden los mismos documentos de siempre: registro civil o tarjeta de identidad, documento del acudiente, certificado de salud y certificados de notas. Cada vez más colegios los reciben por correo o por un formulario en línea.",
+      "En esta guía te contamos qué documentos suelen pedir, las fechas de Bogotá como ejemplo y cómo juntarlos todos en un solo PDF con el Paquete de documentos de Pliego, desde el celular y sin instalar nada.",
+    ],
+    when: [
+      "El colegio te pidió enviar los documentos de matrícula por correo o por WhatsApp.",
+      "Tienes los documentos en fotos sueltas y te piden un solo archivo.",
+      "Vas a matricular a tu hijo por primera vez o a cambiarlo de colegio.",
+      "Quieres tener una copia digital de todo para no volver a sacar fotocopias.",
+    ],
+    steps: [
+      "Pregunta en el colegio qué documentos piden y si los quieren en un solo archivo o por separado.",
+      "Toma una foto clara de cada documento, con buena luz y sobre una mesa oscura. Si el documento tiene dos caras, toma las dos.",
+      "Abre Paquete de documentos en Pliego. Las secciones tienen nombres de hoja de vida, pero sirven igual: en Cédula sube el documento del estudiante y el del acudiente, en Diploma o acta de grado sube los certificados de notas y en Otros soportes sube el resto.",
+      "Toca Agregar PDF o fotos en cada sección. Si una sección tiene varios archivos, arrástralos para dejarlos en orden.",
+      "En Nombre del archivo escribe algo claro, por ejemplo Matricula_2027_Perez_Sofia, y deja marcada la opción Numerar páginas.",
+      "Toca Crear paquete y descarga el PDF. Ese es el archivo que envías al colegio.",
+    ],
+    sections: [
+      {
+        h: "Documentos que suelen pedir",
+        p: [
+          "Cada colegio y cada secretaría de educación tiene su lista, así que confirma siempre con el colegio. Como ejemplo, esta es la lista que publicó la Secretaría de Educación de Bogotá para formalizar la matrícula en colegios distritales:",
+        ],
+        list: [
+          "Registro civil del estudiante (en primera infancia y primaria).",
+          "Documento de identidad del estudiante: tarjeta de identidad o cédula, según la edad.",
+          "Documento del padre, la madre o el acudiente.",
+          "Certificado de afiliación vigente a salud.",
+          "Certificados de escolaridad: el del año anterior, o el de grado 5 o grado 9 cuando corresponde.",
+          "Carné de vacunas en primera infancia.",
+          "Una foto 3x4, diagnóstico médico si aplica y documentos migratorios si el estudiante es extranjero.",
+        ],
+      },
+      {
+        h: "Fechas en Bogotá para 2027",
+        p: [
+          "Para el año escolar 2027, la Secretaría de Educación de Bogotá abrió la segunda fase de asignación de cupos para la población general del 5 de octubre al 23 de diciembre de 2026. Los estudiantes antiguos de primero en adelante que siguen en el mismo colegio pueden formalizar la matrícula hasta el 22 de enero de 2027.",
+          "En otras ciudades las fechas cambian. Consulta la página de la secretaría de educación de tu ciudad o pregunta directamente en el colegio. En los colegios oficiales la matrícula es gratis y no necesitas intermediarios.",
+        ],
+      },
+      {
+        h: "Si te falta un documento",
+        p: [
+          "En Bogotá, la Secretaría de Educación indica que si falta algún documento el colegio puede hacer la matrícula y acordar contigo una fecha para entregarlo. No dejes de matricular por un papel pendiente: pregunta en el colegio.",
+        ],
+      },
+    ],
+    tips: [
+      "Si los documentos son de dos caras, como la tarjeta de identidad, usa Cédula ambas caras para dejar las dos caras en una sola hoja.",
+      "Si el correo o la plataforma no acepta archivos grandes, pasa el PDF por Comprimir a peso exacto y elige 2 MB.",
+      "Revisa que se lean bien los nombres y los números de documento antes de enviarlo.",
+      "Guarda el PDF en el celular o en tu correo. El próximo año solo tendrás que cambiar el certificado de notas.",
+      "Las fotos no se suben a ningún servidor. El PDF se arma en tu celular y no lleva marcas de agua.",
+    ],
+    faqs: [
+      ["¿Puedo enviar fotos en vez de un PDF?", "Depende del colegio. Muchos prefieren un solo PDF porque es más fácil de revisar y guardar. Con Paquete de documentos las fotos se convierten a PDF solas."],
+      ["¿Tengo que llevar los documentos en papel también?", "Algunos colegios hacen la matrícula de forma virtual y otros de forma presencial. Pregunta en el colegio si además piden los originales o copias."],
+      ["¿Cuánto cuesta la matrícula en un colegio público?", "Nada. La matrícula en los colegios oficiales es gratis. Desconfía de quien te cobre por conseguir un cupo."],
+      ["¿Cuánto cuesta usar Paquete de documentos?", "Nada. Es gratis, funciona en el celular y no le pone marcas de agua a tus documentos."],
+    ],
+  },
 ];
