@@ -53,6 +53,7 @@ export const EXTRA_GUIDES = {
   "liquidacion": [
     { slug: "prima-de-diciembre-2026-como-calcularla", title: "Prima de diciembre 2026: cómo calcularla y hasta cuándo la deben pagar" },
     { slug: "vacaciones-colectivas-de-fin-de-ano-como-funcionan", title: "Vacaciones colectivas de fin de año: cómo funcionan y cuántos días te quedan" },
+    { slug: "intereses-de-las-cesantias-2027-cuanto-y-cuando-se-pagan", title: "Intereses de las cesantías 2027: cuánto te deben pagar y hasta cuándo" },
   ],
   "derecho-de-peticion": [{ slug: "derecho-de-peticion-a-una-eps", title: "Derecho de petición a una EPS: modelo, plazos y qué hacer si no responde" }],
   "cuenta-de-cobro": [{ slug: "cuenta-de-cobro-para-contratistas-y-seguridad-social-2026", title: "Cuenta de cobro para contratistas en 2026: qué adjuntar y cuánto pagar de seguridad social" }],
@@ -70,5 +71,8 @@ export const EXTRA_GUIDES = {
   "revisor": [{ slug: "como-subir-documentos-a-una-convocatoria-sin-que-los-rechacen", title: "Cómo subir documentos a una convocatoria sin que te los rechacen" }],
   "varias-por-hoja": [{ slug: "como-imprimir-la-novena-de-aguinaldos-en-pocas-hojas", title: "Cómo imprimir la novena de aguinaldos en pocas hojas" }],
   "escanear-pdf": [{ slug: "como-escanear-el-diploma-y-el-acta-de-grado-de-bachiller", title: "Cómo escanear el diploma y el acta de grado de bachiller a PDF" }],
-  "paquete-documentos": [{ slug: "matricula-colegio-publico-2027-documentos-en-pdf", title: "Matrícula 2027 en colegio público: documentos y cómo enviarlos en un solo PDF" }],
+  "paquete-documentos": [
+    { slug: "matricula-colegio-publico-2027-documentos-en-pdf", title: "Matrícula 2027 en colegio público: documentos y cómo enviarlos en un solo PDF" },
+    { slug: "como-retirar-cesantias-para-pagar-la-matricula", title: "Cómo retirar las cesantías para pagar la matrícula: requisitos y documentos" },
+  ],
 };

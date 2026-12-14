@@ -513,4 +513,144 @@ export default [
       ["¿Cuánto cuesta usar Paquete de documentos?", "Nada. Es gratis, funciona en el celular y no le pone marcas de agua a tus documentos."],
     ],
   },
+  {
+    slug: "intereses-de-las-cesantias-2027-cuanto-y-cuando-se-pagan",
+    tool: "liquidacion",
+    extra: true,
+    title: "Intereses de las cesantías 2027: cuánto te deben pagar y hasta cuándo",
+    description: "Los intereses de las cesantías de 2026 se pagan a más tardar el 31 de enero de 2027. Mira cómo calcularlos y qué hacer si no te pagan.",
+    intro: [
+      "Cada año, además de consignar tus cesantías en el fondo, la empresa te tiene que pagar a ti, directamente, los intereses sobre esas cesantías. Son el 12 % anual. Muchas personas no saben cuánto les toca y no revisan si se los pagaron bien.",
+      "En esta guía te explicamos qué dice la ley, cuándo vence el plazo para los intereses de 2026 y cómo usar la Calculadora de liquidación de Pliego para saber cuánto te deben pagar.",
+    ],
+    when: [
+      "Trabajas con contrato laboral y quieres saber cuánto te llega de intereses en enero.",
+      "Entraste a trabajar a mitad de año y no sabes cuánto te corresponde.",
+      "Ya pasó el 31 de enero y no ves el pago en tu cuenta.",
+      "Quieres revisar que el valor de tu desprendible de pago esté bien.",
+    ],
+    steps: [
+      "Abre la Calculadora de liquidación de Pliego.",
+      "En Salario mensual (pesos) escribe tu salario de diciembre de 2026.",
+      "En Fecha de inicio pon el día en que entraste a la empresa. En Fecha de terminación pon 31 de diciembre de 2026, que es el día en que se cortan las cesantías del año.",
+      "Revisa la casilla Incluir auxilio de transporte. Se marca sola si ganas hasta dos salarios mínimos, porque el auxilio sí cuenta para las cesantías.",
+      "Mira las líneas Cesantías e Intereses sobre cesantías. La primera es lo que deben consignar en tu fondo. La segunda es lo que te deben pagar a ti. Las demás líneas no aplican si sigues trabajando en la empresa.",
+      "Si quieres guardar el cálculo o mostrarlo en la empresa, toca Descargar en PDF.",
+    ],
+    sections: [
+      {
+        h: "Lo que dice la ley",
+        list: [
+          "El 31 de diciembre de cada año se liquidan las cesantías del año (artículo 99 de la Ley 50 de 1990).",
+          "Sobre ese valor, el empleador te paga intereses del 12 % anual, o la parte proporcional si trabajaste menos del año (Ley 52 de 1975 y artículo 99 de la Ley 50 de 1990).",
+          "Los intereses se pagan en enero del año siguiente. Por eso los intereses de 2026 se deben pagar a más tardar el 31 de enero de 2027 (Decreto 116 de 1976).",
+          "Las cesantías, en cambio, no te las dan a ti: se consignan en tu fondo de cesantías antes del 15 de febrero.",
+          "Si te terminan el contrato antes del 31 de diciembre, los intereses del tiempo trabajado en el año se pagan en la liquidación final.",
+        ],
+      },
+      {
+        h: "Cómo se calcula",
+        p: [
+          "Primero se calculan las cesantías del año: salario más auxilio de transporte (si te corresponde), por los días trabajados, dividido entre 360.",
+          "Después, los intereses: cesantías por días trabajados por 12 %, dividido entre 360. Si trabajaste el año completo, es lo mismo que sacar el 12 % de tus cesantías.",
+        ],
+      },
+      {
+        h: "Un ejemplo con salario mínimo",
+        p: [
+          "Con el salario mínimo de 2026 ($1.750.905) más el auxilio de transporte ($249.095), la base es $2.000.000.",
+          "Si trabajaste todo 2026, tus cesantías son $2.000.000 y tus intereses son $240.000. Esos $240.000 te los deben pagar a ti a más tardar el 31 de enero de 2027.",
+          "Si entraste el 1 de julio de 2026, trabajaste 180 días. Tus cesantías son $1.000.000 y tus intereses son $1.000.000 × 180 × 12 % ÷ 360 = $60.000.",
+        ],
+      },
+      {
+        h: "Si no te pagan a tiempo",
+        p: [
+          "Según el Decreto 116 de 1976, si el empleador no paga los intereses a tiempo, debe pagarte como indemnización una suma adicional igual al valor de esos intereses.",
+          "Primero habla con la empresa o con recursos humanos y pide el pago por escrito. Si no responden, puedes enviar un derecho de petición o acudir al Ministerio del Trabajo.",
+        ],
+      },
+    ],
+    tips: [
+      "Revisa tu desprendible de pago de enero. Los intereses suelen aparecer como un renglón aparte.",
+      "Si tu salario cambió durante el año, el valor puede ser un poco distinto al de la calculadora.",
+      "Si ganas salario integral o trabajas por prestación de servicios, no tienes cesantías ni intereses.",
+      "Si necesitas reclamar, con el Derecho de petición de Pliego armas la carta en PDF en pocos minutos.",
+      "El resultado de la calculadora es un estimado de referencia. Si tu caso es especial, consulta con un abogado laboral o con el Ministerio del Trabajo.",
+    ],
+    faqs: [
+      ["¿Los intereses van al fondo de cesantías?", "No. Los intereses te los paga la empresa a ti, normalmente en la nómina de enero. Lo que va al fondo son las cesantías."],
+      ["¿Hasta cuándo me deben pagar los intereses de 2026?", "A más tardar el 31 de enero de 2027."],
+      ["¿El auxilio de transporte cuenta para los intereses?", "Sí, de forma indirecta. El auxilio se suma para calcular las cesantías, y los intereses se calculan sobre las cesantías."],
+      ["¿Cuánto cuesta usar la calculadora?", "Nada. La Calculadora de liquidación de Pliego es gratis y funciona en tu celular o computador."],
+    ],
+  },
+  {
+    slug: "como-retirar-cesantias-para-pagar-la-matricula",
+    tool: "paquete-documentos",
+    extra: true,
+    title: "Cómo retirar las cesantías para pagar la matrícula: requisitos y documentos",
+    description: "Quién puede usar las cesantías para pagar la universidad, qué documentos piden los fondos y cómo enviarlos en PDF desde el celular.",
+    intro: [
+      "Enero es mes de pagar matrículas, y muchas familias usan las cesantías para eso. La ley lo permite para la educación superior del trabajador, de su pareja y de sus hijos.",
+      "En esta guía te explicamos qué dice la ley, qué documentos suelen pedir los fondos de cesantías y cómo dejarlos listos en PDF con el Paquete de documentos de Pliego, desde el celular y sin instalar nada.",
+    ],
+    when: [
+      "Te llegó el recibo de matrícula de la universidad o del técnico y quieres pagarlo con cesantías.",
+      "Quieres pagar la matrícula de tu hijo, tu esposa o tu esposo con tus cesantías.",
+      "Tienes un crédito con el ICETEX y quieres abonarle con cesantías.",
+      "El fondo te pidió los soportes por su página o por correo.",
+    ],
+    steps: [
+      "Pide en la institución el recibo o la orden de matrícula. Debe decir el nombre del estudiante, el programa, el semestre y el valor.",
+      "Reúne los demás soportes: tu cédula y, si el estudiante no eres tú, el documento que prueba el parentesco, como el registro civil de nacimiento del hijo o el registro de matrimonio.",
+      "Toma una foto clara de cada documento o descarga el PDF que te dio la institución.",
+      "Abre Paquete de documentos en Pliego. Las secciones tienen nombres de hoja de vida, pero sirven igual: en Cédula sube tu cédula, en Diploma o acta de grado sube el recibo de matrícula y en Otros soportes sube el registro civil o los demás papeles.",
+      "En Nombre del archivo escribe algo claro, por ejemplo Retiro_cesantias_matricula_Perez, y toca Crear paquete.",
+      "Entra a la página o a la app de tu fondo, elige retiro de cesantías por educación y sube el PDF. Si el fondo pide cada documento por separado, sube cada archivo en su casilla.",
+    ],
+    sections: [
+      {
+        h: "Lo que dice la ley",
+        list: [
+          "Puedes retirar cesantías para pagar matrículas de educación superior tuyas, de tu cónyuge o compañero permanente y de tus hijos, en instituciones reconocidas por el Estado (artículo 102 de la Ley 50 de 1990).",
+          "La misma norma dice que el fondo gira el dinero directamente a la institución educativa.",
+          "La Ley 1809 de 2016 agregó que también se pueden usar para pagar por adelantado la educación superior de hijos o dependientes, con ahorro programado o seguro educativo.",
+          "Solo tienen cesantías quienes trabajan con contrato laboral. Con salario integral o por prestación de servicios no hay cesantías.",
+        ],
+      },
+      {
+        h: "Documentos que suelen pedir",
+        p: [
+          "Cada fondo tiene su lista y puede cambiar, así que revísala en la página de tu fondo antes de enviar. Como ejemplo, Porvenir publica esta lista para retiro por educación:",
+        ],
+        list: [
+          "Cédula del afiliado.",
+          "Recibo de matrícula de la institución educativa.",
+          "Si la institución es de educación para el trabajo y el desarrollo humano, la resolución que la autoriza a ella y al programa.",
+          "Si es para el ICETEX, el estado de cuenta con el nombre del estudiante y el valor a pagar.",
+          "Si el estudiante es tu hijo, su registro civil de nacimiento. Si es tu cónyuge, el registro de matrimonio. Si es tu compañero permanente, una declaración juramentada de convivencia.",
+        ],
+      },
+      {
+        h: "Lo que no se puede pagar con cesantías",
+        p: [
+          "Los derechos de grado no se pagan con cesantías. Tampoco seminarios, talleres o cursos cortos que no hagan parte de un programa formal aprobado. Si tienes dudas, pregunta en tu fondo antes de hacer la solicitud.",
+        ],
+      },
+    ],
+    tips: [
+      "Haz la solicitud con tiempo. Si la haces el último día de pago de la matrícula, el giro puede no llegar a tiempo.",
+      "Si la página del fondo no acepta archivos grandes, pasa el PDF por Comprimir a peso exacto y elige 2 MB.",
+      "Antes de subirlo, pásalo por el Revisor antes de subir para ver si tiene páginas giradas o en blanco.",
+      "Revisa que se lean bien el nombre del estudiante y el valor del recibo. Es lo primero que revisa el fondo.",
+      "Tus documentos no se suben a ningún servidor de Pliego. El PDF se arma en tu celular y no lleva marcas de agua.",
+    ],
+    faqs: [
+      ["¿Puedo retirar las cesantías para pagar la matrícula de mi hijo?", "Sí. La ley permite usar tus cesantías para la educación superior de tus hijos. Normalmente te piden su registro civil de nacimiento para probar el parentesco."],
+      ["¿Me consignan el dinero a mí?", "La ley dice que el fondo gira el dinero directamente a la institución educativa. Confirma con tu fondo cómo lo hace en tu caso."],
+      ["¿Sirve para colegio?", "La norma general habla de educación superior. Algunos fondos aceptan otros casos con condiciones especiales. Pregunta en tu fondo antes de enviar la solicitud."],
+      ["¿Cuánto cuesta usar Paquete de documentos?", "Nada. Es gratis, funciona en el celular y no le pone marcas de agua a tus documentos."],
+    ],
+  },
 ];
