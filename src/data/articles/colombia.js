@@ -653,4 +653,142 @@ export default [
       ["¿Cuánto cuesta usar Paquete de documentos?", "Nada. Es gratis, funciona en el celular y no le pone marcas de agua a tus documentos."],
     ],
   },
+  {
+    slug: "salario-minimo-2027-cuanto-queda-y-que-cambia",
+    tool: "liquidacion",
+    extra: true,
+    title: "Salario mínimo 2027 en Colombia: cuánto queda, auxilio de transporte y descuentos",
+    description: "El salario mínimo 2027 es $1.927.746 y el auxilio de transporte $294.254. Mira cuánto recibes al mes, por quincena y después de descuentos.",
+    intro: [
+      "Para 2027 el salario mínimo en Colombia sube 10,10 % y queda en $1.927.746 al mes. El auxilio de transporte sube 18,13 % y queda en $294.254. Sumados dan $2.222.000.",
+      "El aumento se acordó en diciembre de 2026 entre el Gobierno, los empresarios y los sindicatos, y rige desde el 1 de enero de 2027. En esta guía te explicamos cuánto te llega de verdad al mes y por quincena, quién recibe el auxilio de transporte y cómo revisar tu liquidación del año que termina.",
+    ],
+    when: [
+      "Ganas el salario mínimo y quieres saber cuánto te van a pagar desde enero.",
+      "Quieres revisar que tu primera quincena de 2027 llegue con el aumento.",
+      "Tu contrato terminó en diciembre y quieres revisar la liquidación de 2026.",
+      "Tienes empleados y necesitas los valores nuevos para la nómina.",
+    ],
+    steps: [
+      "Revisa tu salario: si ganas el mínimo, desde el 1 de enero de 2027 debe ser $1.927.746 al mes.",
+      "Revisa el auxilio de transporte: si ganas hasta dos salarios mínimos ($3.855.492), te deben sumar $294.254 al mes.",
+      "Resta los descuentos de ley: 4 % para salud y 4 % para pensión, calculados sobre el salario sin el auxilio. Con el mínimo son $77.110 de cada uno.",
+      "Si tu contrato terminó en 2026, abre la Calculadora de liquidación de Pliego. Escribe tu salario en Salario mensual, la Fecha de inicio y la Fecha de terminación. La calculadora usa los valores de 2026, que son los que aplican a lo que trabajaste ese año.",
+      "Mira el resultado en Tu liquidación estimada y toca Descargar en PDF para guardarlo o mostrarlo a tu empleador.",
+    ],
+    sections: [
+      {
+        h: "Los valores de 2027",
+        list: [
+          "Salario mínimo mensual: $1.927.746 (en 2026 era $1.750.905).",
+          "Auxilio de transporte: $294.254 (en 2026 era $249.095).",
+          "Salario más auxilio: $2.222.000 al mes.",
+          "Tope para recibir auxilio de transporte: ganar hasta dos salarios mínimos, es decir, hasta $3.855.492.",
+          "Salario integral mínimo: 13 salarios mínimos, es decir, $25.060.698 al mes.",
+        ],
+      },
+      {
+        h: "Cuánto te llega al mes y por quincena",
+        p: [
+          "Si ganas el mínimo, al salario de $1.927.746 le descuentan $154.220 entre salud y pensión. Te quedan $1.773.526. Como el auxilio de transporte no tiene esos descuentos, le sumas $294.254 y recibes unos $2.067.780 al mes.",
+          "Si te pagan por quincenas, cada una es de $963.873 de salario más $147.127 de auxilio, es decir $1.111.000 antes de descuentos. Cada empresa reparte los descuentos a su manera entre las dos quincenas, así que el valor exacto puede cambiar un poco.",
+        ],
+      },
+      {
+        h: "Lo que debes saber del auxilio de transporte",
+        list: [
+          "Se paga a quienes ganan hasta dos salarios mínimos.",
+          "No se paga si la empresa te da el transporte o si no tienes que desplazarte para trabajar.",
+          "Se suma para calcular la prima y las cesantías.",
+          "No se suma para calcular los aportes a salud y pensión.",
+        ],
+      },
+      {
+        h: "¿Y la liquidación de 2026?",
+        p: [
+          "La prima de diciembre y las cesantías de 2026 se calculan con el salario que tenías en 2026, no con el nuevo. Por eso la Calculadora de liquidación de Pliego sigue con los valores de 2026: salario mínimo $1.750.905 y auxilio de transporte $249.095.",
+          "Si quieres hacer una cuenta con el salario de 2027, puedes escribir el nuevo valor en Salario mensual. Ten en cuenta que el auxilio de transporte que suma la calculadora todavía es el de 2026.",
+        ],
+      },
+    ],
+    tips: [
+      "Revisa tu desprendible de pago de la primera quincena de enero. Si ganas el mínimo y no ves el aumento, pregunta en recursos humanos.",
+      "Guarda en PDF tus desprendibles y tu liquidación. Te sirven para un crédito, un arriendo o un reclamo.",
+      "Si trabajas por prestación de servicios, el nuevo mínimo también cambia lo que pagas de seguridad social. Mira la guía de cuenta de cobro 2027.",
+      "La Calculadora de liquidación es gratis, funciona en el celular y no envía tus datos a ningún servidor.",
+    ],
+    faqs: [
+      ["¿Cuánto es el salario mínimo 2027 en Colombia?", "$1.927.746 al mes. Con el auxilio de transporte de $294.254, el total es $2.222.000."],
+      ["¿Desde cuándo se paga el nuevo salario mínimo?", "Desde el 1 de enero de 2027. La primera quincena o el primer pago de enero ya debe venir con el aumento."],
+      ["¿Cuánto recibo después de descuentos?", "Si ganas el mínimo, unos $2.067.780 al mes: $1.773.526 de salario después de salud y pensión, más $294.254 de auxilio de transporte."],
+      ["¿Si gano más del mínimo también me suben el sueldo 10,10 %?", "No necesariamente. La ley obliga a pagar al menos el mínimo. El aumento de quienes ganan más depende del contrato, de la convención colectiva o de lo que decida el empleador."],
+      ["¿La prima de diciembre se paga con el nuevo salario?", "No. La prima de diciembre de 2026 se calcula con el salario de 2026."],
+    ],
+  },
+  {
+    slug: "cuenta-de-cobro-2027-seguridad-social-con-el-nuevo-minimo",
+    tool: "cuenta-de-cobro",
+    extra: true,
+    title: "Cuenta de cobro 2027: cuánto pagar de seguridad social con el nuevo salario mínimo",
+    description: "Si trabajas por prestación de servicios, así cambia en 2027 lo que pagas de salud, pensión y ARL con el mínimo de $1.927.746, y cómo hacer la cuenta de cobro.",
+    intro: [
+      "En 2027 el salario mínimo sube a $1.927.746. Para quienes trabajan por prestación de servicios eso importa, porque nadie puede cotizar a seguridad social sobre menos de un salario mínimo. Si tu contrato es pequeño, en 2027 vas a pagar más planilla.",
+      "Aquí te explicamos cómo calcular lo que te toca pagar este año y cómo dejar lista tu cuenta de cobro en PDF con Pliego, gratis y desde el celular.",
+    ],
+    when: [
+      "Firmaste o renovaste un contrato de prestación de servicios para 2027.",
+      "Vas a pasar tu primera cuenta de cobro del año y te piden la planilla de seguridad social.",
+      "Quieres saber cuánto te va a costar la planilla con el nuevo mínimo.",
+    ],
+    steps: [
+      "Calcula tu ingreso base de cotización (IBC): el 40 % del valor mensual de tu contrato, sin IVA.",
+      "Compara ese valor con el salario mínimo de 2027 ($1.927.746). Si te da menos, cotizas sobre $1.927.746.",
+      "Paga la planilla PILA como independiente en un operador como Mi Planilla, Aportes en Línea o SOI. El operador te muestra el valor exacto de cada aporte.",
+      "Abre Cuenta de cobro en Pliego. Llena Tus datos y A quién le cobras, escribe el Concepto, el Valor (pesos) y el Número de la cuenta.",
+      "Si quieres, agrega tu firma con Agregar firma y toca Crear cuenta de cobro para descargar el PDF.",
+      "Si te piden todo en un solo archivo, une la cuenta de cobro, la planilla pagada y el informe de actividades con Unir PDF.",
+    ],
+    sections: [
+      {
+        h: "Los porcentajes que se pagan",
+        p: ["Sobre tu IBC pagas estos porcentajes:"],
+        list: [
+          "Salud: 12,5 %.",
+          "Pensión: 16 %.",
+          "Riesgos laborales (ARL): según el riesgo de tu actividad. En riesgo I, el de trabajo de oficina, es 0,522 %.",
+        ],
+      },
+      {
+        h: "Cuánto pagas si cotizas sobre el mínimo",
+        p: [
+          "Si tu IBC queda en el mínimo de 2027, con el redondeo de la planilla pagas unos $241.000 de salud, $308.500 de pensión y $10.100 de ARL en riesgo I. En total son unos $559.600 al mes.",
+          "En 2026, sobre el mínimo de $1.750.905, salud y pensión sumaban unos $499.100. Es decir, en 2027 pagas cerca de $50.400 más al mes solo por esos dos aportes.",
+        ],
+      },
+      {
+        h: "Ejemplos con números",
+        list: [
+          "Contrato de $3.000.000 al mes: el 40 % es $1.200.000, que es menos que el mínimo. Cotizas sobre $1.927.746.",
+          "Contrato de $4.500.000 al mes: el 40 % es $1.800.000, que también es menos que el mínimo. Cotizas sobre $1.927.746.",
+          "Contrato de $6.000.000 al mes: el 40 % es $2.400.000. Pagas unos $300.000 de salud, $384.000 de pensión y unos $12.528 de ARL en riesgo I.",
+        ],
+        p: [
+          "Ojo con los contratos medianos. Uno de $4.500.000 cotizaba en 2026 sobre $1.800.000, porque superaba el mínimo de ese año. En 2027 ya no lo supera, así que la base sube al nuevo mínimo. Mira estos ejemplos:",
+        ],
+      },
+    ],
+    tips: [
+      "Si tienes varios contratos en el mismo mes, la base se calcula sobre la suma de lo que recibes, no sobre un solo contrato.",
+      "En el Concepto escribe el número del contrato y el periodo, por ejemplo: Honorarios del contrato 012 de 2027, periodo del 1 al 31 de enero.",
+      "Empieza la numeración del año en 001 para llevar mejor el control.",
+      "Tus datos se guardan en tu celular. El próximo mes solo cambias el número, la fecha y el periodo.",
+      "La cuenta de cobro se crea en tu navegador, sin marcas de agua y sin subir tus datos a ningún servidor.",
+    ],
+    faqs: [
+      ["¿Cuál es la base mínima de cotización para independientes en 2027?", "Un salario mínimo, es decir $1.927.746. Aunque el 40 % de tu contrato dé menos, cotizas sobre ese valor."],
+      ["¿El auxilio de transporte cuenta para la base?", "No. La base mínima es el salario mínimo, sin auxilio de transporte."],
+      ["¿Cuánto pago de seguridad social si cotizo sobre el mínimo?", "Unos $559.600 al mes en 2027: $241.000 de salud, $308.500 de pensión y $10.100 de ARL en riesgo I. El valor exacto te lo da el operador de la planilla."],
+      ["¿Necesito factura electrónica en vez de cuenta de cobro?", "Depende de tus ingresos y de si eres responsable de IVA. Si no estás obligado a facturar, la cuenta de cobro sirve. Si tienes dudas, consulta con un contador."],
+    ],
+  },
 ];

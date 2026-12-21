@@ -54,9 +54,13 @@ export const EXTRA_GUIDES = {
     { slug: "prima-de-diciembre-2026-como-calcularla", title: "Prima de diciembre 2026: cómo calcularla y hasta cuándo la deben pagar" },
     { slug: "vacaciones-colectivas-de-fin-de-ano-como-funcionan", title: "Vacaciones colectivas de fin de año: cómo funcionan y cuántos días te quedan" },
     { slug: "intereses-de-las-cesantias-2027-cuanto-y-cuando-se-pagan", title: "Intereses de las cesantías 2027: cuánto te deben pagar y hasta cuándo" },
+    { slug: "salario-minimo-2027-cuanto-queda-y-que-cambia", title: "Salario mínimo 2027 en Colombia: cuánto queda, auxilio de transporte y descuentos" },
   ],
   "derecho-de-peticion": [{ slug: "derecho-de-peticion-a-una-eps", title: "Derecho de petición a una EPS: modelo, plazos y qué hacer si no responde" }],
-  "cuenta-de-cobro": [{ slug: "cuenta-de-cobro-para-contratistas-y-seguridad-social-2026", title: "Cuenta de cobro para contratistas en 2026: qué adjuntar y cuánto pagar de seguridad social" }],
+  "cuenta-de-cobro": [
+    { slug: "cuenta-de-cobro-para-contratistas-y-seguridad-social-2026", title: "Cuenta de cobro para contratistas en 2026: qué adjuntar y cuánto pagar de seguridad social" },
+    { slug: "cuenta-de-cobro-2027-seguridad-social-con-el-nuevo-minimo", title: "Cuenta de cobro 2027: cuánto pagar de seguridad social con el nuevo salario mínimo" },
+  ],
   "unir-pdf": [
     { slug: "como-unir-pdf-en-iphone-sin-aplicaciones", title: "Cómo unir PDF en iPhone sin instalar aplicaciones" },
     { slug: "como-unir-varios-pdf-en-uno-sin-errores", title: "Cómo unir varios PDF en uno sin errores: orden, peso y revisión" },
